@@ -1,0 +1,17 @@
+#canvas-section {
+  overflow: auto;
+  position: relative;
+  display: flex;
+  max-height: 100vh;
+}
+
+#canvas-section #canvas-background {
+  outline: 1px solid black;
+  position: static;
+  z-index: 0;
+}
+
+#canvas-section #canvas-drawable {
+  position: absolute;
+  z-index: 1;
+}

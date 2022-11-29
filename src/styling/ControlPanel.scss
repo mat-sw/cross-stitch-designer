@@ -1,0 +1,10 @@
+
+
+#control-panel {
+    width: fit-content;
+    height: min-content;
+    .draw-control {
+        display: flex;
+        justify-content: space-around;
+    }
+}
