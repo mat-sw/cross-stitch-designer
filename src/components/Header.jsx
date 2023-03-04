@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Select, message, Switch, Button } from 'antd';
 import { canvasFrontID, canvasBackID } from "../Exports";
 import DecimalSlider from './DecimalSlider';
-import '../styling/Header.css';
+import '../styling/Header.scss';
 
 const sizeOptions = [
     {
@@ -32,8 +32,11 @@ const orientationOptions = [
 export default function Header(props) {
     const [color, setColor] = useState('#000000');
     const [lineWidth, setLineWidth] = useState(props.lineWidth);
-    const size = props.size;
-    const orientation = props.orientation;
+    const [boxesHeight, setBoxesHeight] = useState(props.boxesHeight);
+    const [boxesWidth, setBoxesWidth] = useState(props.boxesWidth);
+    const [size, setSize] = useState(props.size);
+    const [sizingType, setSizingType] = useState(props.preSizes);
+    const [orientation, setOrientation] = useState(props.orientation);
 
     function handleDownload() {
         const canvasB = document.getElementById(canvasBackID);
@@ -43,23 +46,29 @@ export default function Header(props) {
         const data = canvasB.toDataURL("image/png", 1.0).replace("image/png", "image/octet-stream") ; // 
         downloadImage(data, 'Canvas.png');
     }
+
     function downloadImage(data, filename = 'Untitled.png') {
         var a = document.createElement('a');
         a.href = data;
         a.download = filename;
         a.click();
     }
-    function capitalize(s) {
-        return s[0].toUpperCase() + s.slice(1);
-    }
-    function handleChange (value, func, what) {
-        if (window.confirm(`Are you sure you want to change ${what}? Everything you created will be lost.`)) {
-            func(value);
-            message.success(`${capitalize(what)} successfully changed!`)
+    
+    function handleApplySize() {
+        if (window.confirm(`Are you sure you want to change sizing? Everything you created will be lost.`)) {
+            message.success(`Sizing successfully changed!`);
+            props.setSizing(sizingType);
+            if (props.preSizes) {
+                props.setSize(size);
+                props.setOrientation(orientation);
+            } else {
+                props.setBoxesHeight(boxesHeight);
+                props.setBoxesWidth(boxesWidth);
+            }
         } else {
-            message.error(`${capitalize(what)} haven\'t been changed.`)
+            message.error(`Sizing haven\'t been changed.`)
         }
-    };
+    }
 
     useEffect(() => {
         props.setLineWidth(lineWidth);
@@ -67,16 +76,31 @@ export default function Header(props) {
 
     return (
         <div className="section header">
-            <span>Size</span>
-            <span>Orientation</span>
+            <div className='sizes-control'>
+                <div className='sizes-switch'>
+                    <span>Boxes</span><Switch defaultChecked={true} onChange={(checked) => {setSizingType(checked)}}/><span>CM</span>
+                </div>
+                <Button className='button-select' onClick={() => {handleApplySize()}} type='primary'>Apply</Button>
+                <div className='sizes-values' style={{opacity: sizingType ? '1' : '0', pointerEvents: sizingType ? 'auto' : 'none'}}>
+                    <span>Size</span>
+                    <span>Orientation</span>
+                    <Select options={sizeOptions} defaultValue={size} onChange={(value) => {setSize(value)}} className='header-select'/> {/** handleChange(value, props.setSize, 'size');} */}
+                    <Select options={orientationOptions} defaultValue={orientation} onChange={(value) => {setOrientation(value)}} className='header-select'/>
+                </div>
+                <div className='sizes-values' style={{opacity: sizingType ? '0' : '1', pointerEvents: sizingType ? 'none' : 'auto'}}>
+                    <span>Height</span>
+                    <span>Width</span>
+                    <DecimalSlider min={1} max={50} setVal={setBoxesHeight} step={1} default={props.boxesHeight}/>
+                    <DecimalSlider min={1} max={50} setVal={setBoxesWidth} step={1} default={8}/>
+                </div>
+            </div>
+            
             <span>Select color</span>
             <span>Set width of cross line</span>
             <div className="draw-control">
                 <span>Erase</span><Switch defaultChecked={true} onChange={(checked) => {props.setDraw(checked)}}/><span>Fill</span>
             </div>
 
-            <Select options={sizeOptions} defaultValue={size} onChange={(value) => {handleChange(value, props.setSize, 'size');}} className='header-select'/>
-            <Select options={orientationOptions} defaultValue={orientation} onChange={(value) => {handleChange(value, props.setOrientation, 'orientation');}} className='header-select'/>
             <input type='color' id='input-color-panel' value={color} onChange={(e) => {props.setColor(e.target.value); setColor(e.target.value);}}></input>
             <DecimalSlider min={0.5} max={5} setVal={setLineWidth} step={0.1} default={2}/>
             <Button id="download-button" onClick={() => {handleDownload()}} type='primary'>Download</Button>

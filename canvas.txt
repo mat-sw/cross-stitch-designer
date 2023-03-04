@@ -1,7 +1,0 @@
-https://medium.com/@pdx.lucasm/canvas-with-react-js-32e133c05258
-https://www.npmjs.com/package/react-canvas-draw
-https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial
-https://codereview.stackexchange.com/questions/114702/drawing-a-grid-on-canvas
-https://stackoverflow.com/questions/42023110/how-to-draw-an-image-in-real-size-and-ensure-printing-will-be-correct
-
-explorer "http://localhost:4000" ; serve -s build -l 4000

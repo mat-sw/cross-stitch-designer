@@ -24,14 +24,12 @@ export default function DecimalStep(props) {
                 <Col >
                     <InputNumber
                         min={props.min} max={props.max}
-                        style={{ margin: '0 16px', }}
+                        style={{ margin: '0 1em', }}
                         step={props.step} onChange={onChange}
                         value={typeof(inputValue) === 'number' ? inputValue : props.min}
                     />
                 </Col>
             </Row>
-            {/* <Row>
-            </Row> */}
         </div>
     );
 };

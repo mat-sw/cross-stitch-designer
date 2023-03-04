@@ -3,12 +3,45 @@
 .header {
     top: 1.5em;
     display: grid;
-    grid-template-columns: 60px 150px 0.5fr 2fr 1fr;
+    grid-template-columns: 2fr 0.5fr 2fr 1fr;
     row-gap: 1em;
     column-gap: 2em;
     position: sticky;
     background-color: rgba(255, 155, 222, 0.5);
     z-index: 2;
+    button {
+        width: min-content;
+        margin: 0 auto;
+    }
+    .sizes-control {
+        .sizes-switch {
+            grid-area: switch;
+            display: flex;
+            justify-content: center;
+            column-gap: 2em;
+        }
+        .sizes-values {
+            grid-area: values;
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 1em;
+            transition: opacity 0.5s ease;
+            .ant-row {
+                flex-direction: column;
+                align-items: center;
+                > :first-child {
+                    width: 100%;
+                    max-width: 100%;
+                }
+            }
+        }
+        display: grid;
+        grid-row: 1/3;
+        grid-template-areas: 
+            'switch none'
+            'values values';
+        gap: 1em;
+    }
     .header-select {
         opacity: 1;
         width: auto;

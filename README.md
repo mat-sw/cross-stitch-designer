@@ -20,9 +20,7 @@ Builds the app for production to the `dist` folder.\
 It correctly bundles Vite + React in production mode and optimizes the build for the best performance.
 
 The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://vitejs.dev/guide/build.html) for more information.
+App is ready to be deployed!
 
 ### `npm run preview`
 Serve production version & open browser tab with [http://localhost:3000](http://localhost:3000/) with command `start http://localhost:3000`

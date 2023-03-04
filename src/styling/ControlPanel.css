@@ -1,9 +1,0 @@
-#control-panel {
-  width: fit-content;
-  height: min-content;
-}
-
-#control-panel .draw-control {
-  display: flex;
-  justify-content: space-around;
-}
