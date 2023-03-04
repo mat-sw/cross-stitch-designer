@@ -37,6 +37,3 @@ Don't be scared of mistakes! If any occures, just switch from fill-mode to erase
 
 ## Cross stitch
 See many example patterns on [Pinterest](https://pl.pinterest.com/handmadebydoris/cross-stitch-patterns/).
-
-## Learn more
-Read more about ViteJS to know it better and get all the features on [ViteJS website](https://vitejs.dev/guide/).
