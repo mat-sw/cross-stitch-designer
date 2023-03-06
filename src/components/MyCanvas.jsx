@@ -75,13 +75,13 @@ export default function MyCanvas(props) {
         const handleClick = event => {
             const countx = Math.floor(event.offsetX / unit);
             const county = Math.floor(event.offsetY / unit);
-            const _x = new X({color: color, lineWidth: lineWidth, x: countx * unit, y: county * unit, type: 'draw'})
+            const _x = new X({color: color, lineWidth: lineWidth, x: countx * unit, y: county * unit, type: 'draw'});
             const box = new Box({x: countx * unit, y: county * unit, type: 'erase'});
             if (draw) {
                 let isRepeat = false;
                 board.forEach(obj => { if (JSON.stringify(obj) === JSON.stringify(_x)) isRepeat = true; });
                 if (!isRepeat) {
-                    const last = LastInHistory(_x.state.x, _x.state.y, history);
+                    const last = LastInHistory(_x.state.x, _x.state.y, board);
                     setBoard(arr => [...arr.filter(obj => JSON.stringify(obj) !== JSON.stringify(last)), _x]);
                     setHistory(arr => [...arr, _x]);
                     Erase({x: box.state.x, y: box.state.y, ctx: canvas.getContext('2d')});
@@ -93,7 +93,7 @@ export default function MyCanvas(props) {
                 board.forEach(obj => { if (obj.state.x === _x.state.x && obj.state.y === _x.state.y && obj.state.type === 'draw') isErasable = true; });
                 if (isErasable) {
                     Erase({x: box.state.x, y: box.state.y, ctx: canvas.getContext('2d')});
-                    setBoard(arr => [...arr.filter(obj => JSON.stringify(obj) !== JSON.stringify(_x))]);
+                    setBoard(arr => [...arr.filter(obj => !(obj.state.x === box.state.x && obj.state.y === box.state.y))]);
                     setHistory(arr => [...arr, box]);
                 }
             }
@@ -113,7 +113,7 @@ export default function MyCanvas(props) {
             if( clicked ) {
                 const countx = Math.floor(event.offsetX / unit);
                 const county = Math.floor(event.offsetY / unit);
-                const _x = new X({color: color, lineWidth: lineWidth, x: countx * unit, y: county * unit, type: 'draw'})
+                const _x = new X({color: color, lineWidth: lineWidth, x: countx * unit, y: county * unit, type: 'draw'});
                 const box = new Box({x: countx * unit, y: county * unit, type: 'erase'});
                 if (draw) {
                     let isRepeat = false;
@@ -128,9 +128,9 @@ export default function MyCanvas(props) {
                 }
                 else if (!draw) {
                     let isErasable = false;
-                    board.forEach(obj => {if (obj.state.x === _x.state.x && obj.state.y === _x.state.y) isErasable = true; });
+                    board.forEach(obj => {if (obj.state.x === _x.state.x && obj.state.y === _x.state.y && obj.state.type === 'draw') isErasable = true; });
                     if (isErasable) {
-                        setBoard(arr => [...arr.filter(obj => JSON.stringify(obj) !== JSON.stringify(_x))]);
+                        setBoard(arr => [...arr.filter(obj => !(obj.state.x === box.state.x && obj.state.y === box.state.y))]);
                         setHistory(arr => [...arr, box]);
                         Erase({x: box.state.x, y: box.state.y, ctx: canvas.getContext('2d')});
                     }
