@@ -2,10 +2,6 @@ import { mmToPx, pageSizes } from "../Exports";
 import { canvasBackID, canvasFrontID } from "../Exports";
 
 export default function DrawGrid({units, sizingType, orientation, size, width, height, step}) {
-    // const DPI = 300;  // need to have a selected dots per unit in this case inches
-    // incase you are using mm you need to convert
-    // const sizeWidth = pageSizes[size][orientation][units].width;  // canvas intended print size in units = "inch"
-    // const sizeHeight = pageSizes[size][orientation][units].height;
 
     var canvasB = document.getElementById(canvasBackID);
     var canvasF = document.getElementById(canvasFrontID);

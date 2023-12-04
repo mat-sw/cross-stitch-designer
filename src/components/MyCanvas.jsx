@@ -32,14 +32,21 @@ export default function MyCanvas(props) {
     const height = props.height;
     const width = props.width;
     const sizingType = props.sizingType;
+    const mobileAction = props.mobileAction;
     const [history, setHistory] = useState([]);
     const [board, setBoard] = useState([]);
 
     const LastInHistory = (x, y, arr) => {
         let toReturn = undefined;
-        arr.forEach(obj => { if (obj.state.x === x && obj.state.y === y) toReturn = obj; })
+        arr.forEach(obj => { if (obj.state.x === x && obj.state.y === y) toReturn = obj; });
         return toReturn;
     }
+
+    useEffect(()=> {
+        setBoard([]);
+        setHistory([]);
+        DrawGrid({units: "mm", sizingType: sizingType, orientation: orientation, size: size, width: width, height: height, step: unit});
+    }, [orientation, size, width, height, sizingType]);
 
     useEffect(() => {
         const HandleUndo = (event) => {
@@ -65,10 +72,6 @@ export default function MyCanvas(props) {
             window.removeEventListener('keydown', HandleUndo);
         }
     })
-
-    useEffect(()=> {
-        DrawGrid({units: "mm", sizingType: sizingType, orientation: orientation, size: size, width: width, height: height, step: unit});
-    }, [orientation, size, width, height, sizingType]);
 
     useEffect(() => {
         const canvas = canvasFront.current;
@@ -110,41 +113,60 @@ export default function MyCanvas(props) {
         const handleMouseDown = event => { clicked = true; };
         const handleMouseUp = event => { clicked = false; };
         const handleMouseMove = event => {
-            if( clicked ) {
+            if ( clicked ) {
                 const countx = Math.floor(event.offsetX / unit);
                 const county = Math.floor(event.offsetY / unit);
-                const _x = new X({color: color, lineWidth: lineWidth, x: countx * unit, y: county * unit, type: 'draw'});
-                const box = new Box({x: countx * unit, y: county * unit, type: 'erase'});
-                if (draw) {
-                    let isRepeat = false;
-                    board.forEach(obj => { if (JSON.stringify(obj) === JSON.stringify(_x)) isRepeat = true; });
-                    if (!isRepeat) {
-                        const last = LastInHistory(_x.state.x, _x.state.y, history);
-                        setBoard(arr => [...arr.filter(obj => JSON.stringify(obj) !== JSON.stringify(last)), _x]);
-                        setHistory(arr => [...arr, _x]);
-                        Erase({x: box.state.x, y: box.state.y, ctx: canvas.getContext('2d')});
-                        DrawX({color: _x.state.color, lineWidth: _x.state.lineWidth, x: _x.state.x, y: _x.state.y, unit: unit, ctx: canvas.getContext('2d')});
-                    }
+                handleDrawing(countx, county);
+            }
+        };
+        const handleTouchMove = (event) => { 
+            if ( clicked && mobileAction ) {
+                event.preventDefault();
+                const tar = event.target.getBoundingClientRect();
+                const countx = Math.floor((event.touches[0].clientX - tar.x) / unit);
+                const county = Math.floor((event.touches[0].clientY - tar.y) / unit);
+                handleDrawing(countx, county);
+            }
+        }
+        const handleDrawing = (countx, county) => {
+            const _x = new X({color: color, lineWidth: lineWidth, x: countx * unit, y: county * unit, type: 'draw'});
+            const box = new Box({x: countx * unit, y: county * unit, type: 'erase'});
+            if (draw) {
+                let isRepeat = false;
+                board.forEach(obj => { if (JSON.stringify(obj) === JSON.stringify(_x)) isRepeat = true; });
+                if (!isRepeat) {
+                    const last = LastInHistory(_x.state.x, _x.state.y, history);
+                    setBoard(arr => [...arr.filter(obj => JSON.stringify(obj) !== JSON.stringify(last)), _x]);
+                    setHistory(arr => [...arr, _x]);
+                    Erase({x: box.state.x, y: box.state.y, ctx: canvas.getContext('2d')});
+                    DrawX({color: _x.state.color, lineWidth: _x.state.lineWidth, x: _x.state.x, y: _x.state.y, unit: unit, ctx: canvas.getContext('2d')});
                 }
-                else if (!draw) {
-                    let isErasable = false;
-                    board.forEach(obj => {if (obj.state.x === _x.state.x && obj.state.y === _x.state.y && obj.state.type === 'draw') isErasable = true; });
-                    if (isErasable) {
-                        setBoard(arr => [...arr.filter(obj => !(obj.state.x === box.state.x && obj.state.y === box.state.y))]);
-                        setHistory(arr => [...arr, box]);
-                        Erase({x: box.state.x, y: box.state.y, ctx: canvas.getContext('2d')});
-                    }
+            }
+            else if (!draw) {
+                let isErasable = false;
+                board.forEach(obj => {if (obj.state.x === _x.state.x && obj.state.y === _x.state.y && obj.state.type === 'draw') isErasable = true; });
+                if (isErasable) {
+                    setBoard(arr => [...arr.filter(obj => !(obj.state.x === box.state.x && obj.state.y === box.state.y))]);
+                    setHistory(arr => [...arr, box]);
+                    Erase({x: box.state.x, y: box.state.y, ctx: canvas.getContext('2d')});
                 }
             }
         };
         canvas.addEventListener('mousedown', handleMouseDown);
         canvas.addEventListener('mouseup', handleMouseUp);
         canvas.addEventListener('mousemove', handleMouseMove);
-
+        // Mobiles
+        canvas.addEventListener('touchstart', handleMouseDown);
+        canvas.addEventListener('touchend', handleMouseUp);
+        canvas.addEventListener('touchmove', handleTouchMove);
+        
         return () => {
             canvas.removeEventListener('mousedown', handleMouseDown);
             canvas.removeEventListener('mouseup', handleMouseUp);
             canvas.removeEventListener('mousemove', handleMouseMove);
+            canvas.removeEventListener('touchstart', handleMouseDown);
+            canvas.removeEventListener('touchend', handleMouseUp);
+            canvas.removeEventListener('touchmove', handleTouchMove);
         }
     });
 

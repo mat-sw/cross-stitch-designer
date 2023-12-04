@@ -13,6 +13,7 @@ function App() {
     const [lineWidth, setLineWidth] = useState(2);
     const [draw, setDraw] = useState(true);
     const [preSizes, setSizing] = useState(true);
+    const [mobileAction, setMobileAction] = useState(true);
 
     return (
         <div className="App">
@@ -25,6 +26,7 @@ function App() {
             setBoxesWidth={setBoxesWidth}
             setDraw={setDraw}
             setSizing={setSizing}
+            setMobileAction={setMobileAction}
             orientation={orientation}
             size={size}
             lineWidth={lineWidth}
@@ -42,6 +44,7 @@ function App() {
                 sizingType={preSizes}
                 height={boxesHeight}
                 width={boxesWidth}
+                mobileAction={mobileAction}
                 />
             </div>
             <Footer />

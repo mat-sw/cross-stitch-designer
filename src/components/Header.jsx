@@ -28,6 +28,8 @@ const orientationOptions = [
         label: 'Landscape'
     }
 ];
+const isMobile = window.navigator.userAgent.indexOf('Mobile') >= 0;
+// console.log(isMobile);
 
 export default function Header(props) {
     const [color, setColor] = useState('#000000');
@@ -43,7 +45,7 @@ export default function Header(props) {
         var ctx1 = canvasB.getContext("2d");
         var canvasF = document.getElementById(canvasFrontID);
         ctx1.drawImage(canvasF, 0, 0);
-        const data = canvasB.toDataURL("image/png", 1.0).replace("image/png", "image/octet-stream") ; // 
+        const data = canvasB.toDataURL("image/png", 1.0).replace("image/png", "image/octet-stream");
         downloadImage(data, 'Canvas.png');
     }
 
@@ -84,26 +86,35 @@ export default function Header(props) {
                 <div className='sizes-values' style={{opacity: sizingType ? '1' : '0', pointerEvents: sizingType ? 'auto' : 'none'}}>
                     <span>Size</span>
                     <span>Orientation</span>
-                    <Select options={sizeOptions} defaultValue={size} onChange={(value) => {setSize(value)}} className='header-select'/> {/** handleChange(value, props.setSize, 'size');} */}
+                    <Select options={sizeOptions} defaultValue={size} onChange={(value) => {setSize(value)}} className='header-select'/>
                     <Select options={orientationOptions} defaultValue={orientation} onChange={(value) => {setOrientation(value)}} className='header-select'/>
                 </div>
                 <div className='sizes-values' style={{opacity: sizingType ? '0' : '1', pointerEvents: sizingType ? 'none' : 'auto'}}>
                     <span>Height</span>
                     <span>Width</span>
                     <DecimalSlider min={1} max={50} setVal={setBoxesHeight} step={1} default={props.boxesHeight}/>
-                    <DecimalSlider min={1} max={50} setVal={setBoxesWidth} step={1} default={8}/>
+                    <DecimalSlider min={1} max={50} setVal={setBoxesWidth} step={1} default={props.boxesWidth}/>
                 </div>
             </div>
             
             <span>Select color</span>
             <span>Set width of cross line</span>
-            <div className="draw-control">
-                <span>Erase</span><Switch defaultChecked={true} onChange={(checked) => {props.setDraw(checked)}}/><span>Fill</span>
-            </div>
-
+                <div className="draw-control">
+                    <span>Erase</span><Switch defaultChecked={true} onChange={(checked) => {props.setDraw(checked)}}/><span>Fill</span>
+                </div>
+            
             <input type='color' id='input-color-panel' value={color} onChange={(e) => {props.setColor(e.target.value); setColor(e.target.value);}}></input>
             <DecimalSlider min={0.5} max={5} setVal={setLineWidth} step={0.1} default={2}/>
-            <Button id="download-button" onClick={() => {handleDownload()}} type='primary'>Download</Button>
+            <div className='drawing-switches'>
+                {isMobile ?
+                <div className='mobile-action'>
+                    <p>Mobile action</p>
+                    <div><span>Move</span><Switch defaultChecked={true} onChange={(checked) => {props.setMobileAction(checked)}}/><span>Draw</span></div>
+                </div>
+                :
+                <></>}
+                <Button id="download-button" onClick={() => {handleDownload()}} type='primary'>Download</Button>
+            </div>
             
         </div>
     )
