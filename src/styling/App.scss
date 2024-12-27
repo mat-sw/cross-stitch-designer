@@ -25,3 +25,14 @@ body {
     display: flex;
     justify-content: center;
 }
+
+.header-wrapper {
+    display: flex;
+    flex-direction: column;
+    max-width: 90vw;
+    width: fit-content;
+    flex-wrap: nowrap;
+    margin: auto;
+    justify-content: center;
+    align-items: center;
+}

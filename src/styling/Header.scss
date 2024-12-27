@@ -9,6 +9,8 @@
     position: sticky;
     background-color: rgba(255, 155, 222, 0.5);
     z-index: 2;
+    width: 50%;
+    min-width: fit-content;
     button {
         width: min-content;
         margin: 0 auto;

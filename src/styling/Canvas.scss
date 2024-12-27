@@ -4,7 +4,8 @@
     overflow: auto;
     position: relative;
     display: flex;
-    max-height: 100vh;
+    max-height: 90vh;
+    max-width: 90vw;
     #canvas-background {
         outline: 1px solid black;
         position: static;

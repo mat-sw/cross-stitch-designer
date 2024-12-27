@@ -1,6 +1,16 @@
 import { mmToPx } from "../Exports";
+import { Color } from "../func/types";
 
-export default function DrawX({color, lineWidth, x, y, unit, ctx}) {    
+type DrawType = {
+    color : Color,
+    lineWidth : number,
+    x : number,
+    y : number,
+    unit : number,
+    ctx : CanvasRenderingContext2D
+}
+
+export default function DrawX({color, lineWidth, x, y, unit, ctx} : DrawType) {    
     const lineLength = 5 * mmToPx - 3;
     x += 0.5 * unit;
     y += 0.5 * unit;
