@@ -1,25 +1,30 @@
 import React, { useState, useRef } from 'react';
-import { Button } from 'antd';
+import { Button, Modal, InputNumber, Row, Col } from 'antd';
+import { useTranslation } from 'react-i18next';
 import showNotification, {NotificationTypes} from '../func/showNotification.js';
+import { getRecommendedCanvasSize } from '../func/recommendCanvasSize';
 import '../styling/DragDrop.scss';
-import { MyDragEvent, PixelType } from '../func/types.js';
-import DrawImage from '../canvas-func/DrawImage.js';
-import { Box, canvasFrontID, X } from '../Exports.js';
+import { MyDragEvent } from '../func/types.js';
+import { scaleImage, compressImage, pixelsToBoard } from '../canvas-func/ImageScaling';
+import { useCanvas } from '../context/CanvasContext';
 
 const validFileExtension = ['jpg', 'png', 'jpeg', 'bmp', 'webp'];
+// Same limit as the boxes sliders in Header; each box is a 25 mm canvas square, so this caps canvas memory
+const MAX_BOXES = 50;
 
-type DragDropArgstype = {
-    board : X[]
-    setBoard : React.Dispatch<React.SetStateAction<X[]>>
-    history : X[] | Box[]
-    setHistory : React.Dispatch<React.SetStateAction<X[] | Box[]>>
-}
-
-export default function DragDropFile({board, setBoard, history, setHistory} : Readonly<DragDropArgstype>) {
+export default function DragDropFile() {
+    const { t } = useTranslation();
+    const { state, actions } = useCanvas();
+    const { boxesHeight, boxesWidth, lineWidth } = state;
 
     const inputRef = React.createRef<HTMLInputElement>();
     const [dragActive, setDragActive] = useState(false);
-    const fakeCanvasImage = useRef<HTMLCanvasElement>(null);
+    const [isHovering, setIsHovering] = useState(false);
+    const [modalVisible, setModalVisible] = useState(false);
+    const [imageDimensions, setImageDimensions] = useState<{ width: number; height: number } | null>(null);
+    const [selectedDimensions, setSelectedDimensions] = useState<{ width: number; height: number }>({ width: boxesWidth, height: boxesHeight });
+    // The decoded image waiting for the size modal; pixels are read only after confirming
+    const pendingImage = useRef<HTMLImageElement | null>(null);
 
     const handleDrag = function(e : Event) {
         e.preventDefault();
@@ -36,185 +41,77 @@ export default function DragDropFile({board, setBoard, history, setHistory} : Re
         e.stopPropagation();
         setDragActive(false);
         if (e.dataTransfer.files?.[0]) {
-            // at least one file has been dropped so do something
             handleFile(e.dataTransfer.files[0]);
         }
     };
-    
+
     const handleChange = function(e : React.ChangeEvent<HTMLInputElement>) {
         e.preventDefault();
         if (e.target.files?.[0]) {
-            // at least one file has been selected so do something
-            handleFile(Array.from(e.target.files)[0]);
+            handleFile(e.target.files[0]);
         }
+        e.target.value = ''; // allow picking the same file again
     };
 
     const onButtonClick = () => {
         inputRef.current!.click();
     };
 
-    function scaleImage(pixels : PixelType[][], newWidth : number, newHeight : number) {
-        // Oblicz współczynniki skalowania
-        
-        const [ height, width ] = [ pixels.length, pixels[0].length]
-        console.log(width, height)
-
-        const scaleX = width / newWidth;
-        const scaleY = height / newHeight;
-    
-        // Inicjalizacja nowej tablicy pikseli
-        const scaledPixels = Array.from({ length: newHeight }, () =>
-            Array.from({ length: newWidth }, () => ({ r: 0, g: 0, b: 0, a: 0 }))
-        );
-    
-        // Iteracja po nowych pikselach
-        for (let y = 0; y < newHeight; y++) {
-            for (let x = 0; x < newWidth; x++) {
-                // Określenie granic bloku w oryginalnym obrazie
-                const startX = Math.floor(x * scaleX);
-                const endX = Math.min(Math.ceil((x + 1) * scaleX), width);
-                const startY = Math.floor(y * scaleY);
-                const endY = Math.min(Math.ceil((y + 1) * scaleY), height);
-    
-                // Agregacja pikseli w bloku
-                let r = 0, g = 0, b = 0, a = 0, count = 0;
-                for (let yy = startY; yy < endY; yy++) {
-                    for (let xx = startX; xx < endX; xx++) {
-                        const pixel = pixels[xx][yy];
-                        if (pixel === undefined) {
-                            console.log(xx, yy, pixel)
-                            console.log(x, scaleX, startX, endX, y, scaleY, startY, endY)
-                        }
-                        r += pixel.r;
-                        g += pixel.g;
-                        b += pixel.b;
-                        a += pixel.a;
-                        count++;
-                    }
-                }
-    
-                // Oblicz średnią wartości dla piksela
-                scaledPixels[x][y] = {
-                    r: Math.round(r / count),
-                    g: Math.round(g / count),
-                    b: Math.round(b / count),
-                    a: Math.round(a / count)
-                };
-            }
+    const handleFile = (file : File) => {
+        if (!validFileExtension.includes(file.name.toLowerCase().split('.').at(-1)!)) {
+            showNotification({message: t('dragDrop.incorrectFormat'), type: NotificationTypes.warning});
+            return;
         }
-    
-        return scaledPixels;
-    }
-
-    function drawScaledImageOnCanvas(scaledPixels : PixelType[][], canvas : HTMLCanvasElement, ctx : CanvasRenderingContext2D) {
-    
-        const newHeight = scaledPixels.length;
-        const newWidth = scaledPixels[0].length;
-    
-        // Ustaw wymiary canvas
-        canvas.width = newWidth;
-        canvas.height = newHeight;
-    
-        // Stwórz ImageData
-        const imageData = ctx.createImageData(newWidth, newHeight);
-        const data = imageData.data; // Jednowymiarowa tablica RGBA
-    
-        // Przełóż dane pikseli do ImageData
-        let index = 0;
-        for (let y = 0; y < newHeight; y++) {
-            for (let x = 0; x < newWidth; x++) {
-                const pixel = scaledPixels[y][x];
-                data[index++] = pixel.r; // Red
-                data[index++] = pixel.g; // Green
-                data[index++] = pixel.b; // Blue
-                data[index++] = pixel.a; // Alpha
-            }
-        }
-    
-        // Narysuj dane na canvas
-        ctx.putImageData(imageData, 0, 0);
-    }
-    
-    
-    /**
-     * Checks file extension.
-     * 
-     * Checks if there is correct number of files. Too much? -> drop them.
-     * 
-     * Creates ID for added file.
-     * @param files_ list of files dropped or added onto 'drag & drop' area
-     */
-    const handleFile = async (file_ : File) => {
-        if (!validFileExtension.includes(file_.name.toLowerCase().split('.').at(-1)!)) {
-            showNotification({message: 'Incorrect file format. Only image files are accepted.' , type: NotificationTypes.warning});
-            return false;
-        }
+        const url = URL.createObjectURL(file);
         const img = new Image();
-        img.onload = draw;
-        img.onerror = failed;
-        img.src = URL.createObjectURL(file_);
+        img.onload = () => {
+            URL.revokeObjectURL(url);
+            pendingImage.current = img;
+            setImageDimensions({ width: img.width, height: img.height });
+            setSelectedDimensions(getRecommendedCanvasSize(img.width, img.height));
+            setModalVisible(true);
+        };
+        img.onerror = () => {
+            URL.revokeObjectURL(url);
+            showNotification({message: t('dragDrop.loadFailed'), type: NotificationTypes.warning});
+        };
+        img.src = url;
+    };
 
-        function draw() {
-            const canvas = fakeCanvasImage.current!;
-            const [ width, height ] = [ img.width, img.height]
-            const pixels : PixelType[][] = Array.from({ length: height }, () =>
-                Array.from({ length: width }, () => ({ } as PixelType))
-            );
-            canvas.height = height
-            canvas.width = width
-            const ctx = canvas.getContext('2d', { willReadFrequently : true })!;
-            ctx.drawImage(img, 0, 0);
-            const imgData = ctx.getImageData(0, 0, width, height).data;
-            for (let i = 0, col_counter = 0; i < imgData.length - 3; i += 4, col_counter++) {
-                const obj = {
-                    r: imgData[i],
-                    g: imgData[i+1],
-                    b: imgData[i+2],
-                    a: imgData[i+3],
-                }
-                pixels[Math.floor(col_counter / width)][Math.floor(col_counter % width)] = obj
-            }
-            const new_pixels = scaleImage(pixels, 60, 80)
-            // console.log(new_pixels)
-            ctx.reset()
-            const canvasFront = document.getElementById(canvasFrontID) as HTMLCanvasElement;
-            const ctxFront = canvasFront.getContext('2d')!;
-            DrawImage({ 
-                pixels : new_pixels,
-                lineWidth : 2,
-                ctx: ctxFront,
-                board,
-                setBoard,
-                history,
-                setHistory,
-            }) 
+    const closeModal = () => {
+        setModalVisible(false);
+        pendingImage.current = null;
+    };
 
-            /**
-             * TODO
-             * Poprawić historię ze zdjęciami
-             * Rozmiary wyjściowe wybierane przez użytkownika
-             * Lista wgranych zdjęć w trakcie sesji
-             * Zmiana wyglądu menu
-             * Zmiana działania menu
-             *  - zmazywanie na mouse click z przyciskiem lub na right click (pisanie a left click)
-             *  - rozmiarówka
-             */
+    const handleImageProcessing = () => {
+        const img = pendingImage.current;
+        if (!img) return;
 
+        // Temporary canvas, garbage-collected after this function
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+        ctx.drawImage(img, 0, 0);
+        const { width, height } = selectedDimensions;
+        const pixels = compressImage(scaleImage(ctx.getImageData(0, 0, img.width, img.height), width * 5, height * 5), 16);
 
-            // drawScaledImageOnCanvas(new_pixels, canvas, ctx)
-            showNotification({message: `${file_.name} uploaded successfully`, type: NotificationTypes.success});
-        }
-        function failed() {
-            showNotification({message: 'The provided file couldn\'t be loaded as an Image media' , type: NotificationTypes.warning});
-            console.error("The provided file couldn't be loaded as an Image media");
-        }
-        
-        return undefined;
+        actions.loadImage(pixelsToBoard(pixels, lineWidth), width, height);
+        closeModal();
+        showNotification({message: t('dragDrop.uploadSuccess'), type: NotificationTypes.success});
     };
 
     return (
         <>
-            <div className="form-file-upload" onDragEnter={(e) => handleDrag(e as unknown as Event)} onSubmit={(e) => e.preventDefault()}>
+            <div 
+                className="form-file-upload" 
+                onDragEnter={(e) => {
+                    handleDrag(e as unknown as Event);
+                    setIsHovering(true);
+                }} 
+                onDragLeave={() => setIsHovering(false)}
+                onSubmit={(e) => e.preventDefault()}
+            >
                 <input 
                     ref={inputRef} 
                     type="file" 
@@ -223,10 +120,14 @@ export default function DragDropFile({board, setBoard, history, setHistory} : Re
                     className="input-image-upload" 
                     onChange={handleChange} 
                 />
-                <label aria-controls={'input-image-upload'} htmlFor='input-image-upload' className={dragActive ? "drag-active label-file-upload" : "label-file-upload" }>
+                <label 
+                    aria-controls={'input-image-upload'} 
+                    htmlFor='input-image-upload' 
+                    className={`label-file-upload ${dragActive ? 'drag-active' : ''} ${isHovering ? 'label-hover' : ''}`}
+                >
                     <div>
-                        <p>Drag and drop your image here or</p>
-                        <Button type='text' className="upload-button" onClick={onButtonClick} ><span className='upload'>Click to upload</span></Button>
+                        <p>{t('dragDrop.dragHere')}</p>
+                        <Button type='text' className="upload-button" onClick={onButtonClick} ><span className='upload'>{t('dragDrop.clickUpload')}</span></Button>
                     </div>
                 </label>
 
@@ -234,12 +135,77 @@ export default function DragDropFile({board, setBoard, history, setHistory} : Re
                     <div
                         className="drag-file-element" 
                         onDragEnter={(e) => handleDrag(e as unknown as Event)} 
-                        onDragLeave={(e) => handleDrag(e as unknown as Event)} 
+                        onDragLeave={(e) => {
+                            handleDrag(e as unknown as Event);
+                            setIsHovering(false);
+                        }} 
                         onDragOver={(e) => handleDrag(e as unknown as Event)} 
-                        onDrop={(e) => handleDrop(e as unknown as MyDragEvent)} 
+                        onDrop={(e) => {
+                            handleDrop(e as unknown as MyDragEvent);
+                            setIsHovering(false);
+                        }} 
                     /> }
             </div>
-            <canvas id='image-canvas' ref={fakeCanvasImage} />
+
+            {/* Modal do wyboru rozmiaru obrazu */}
+            <Modal
+                title={t('dragDrop.imageModal.title')}
+                open={modalVisible}
+                onCancel={closeModal}
+                onOk={handleImageProcessing}
+                okText={t('dragDrop.imageModal.processButton')}
+                cancelText={t('dragDrop.imageModal.cancelButton')}
+            >
+                <div style={{ padding: '20px 0' }}>
+                    <p><strong>{t('dragDrop.imageModal.originalSize')}:</strong> {imageDimensions?.width} × {imageDimensions?.height} pixels</p>
+                    
+                    <div style={{ 
+                        marginTop: '15px', 
+                        padding: '12px', 
+                        backgroundColor: 'rgba(8, 151, 156, 0.1)',
+                        borderRadius: '6px',
+                        border: '1px solid rgba(8, 151, 156, 0.2)'
+                    }}>
+                        <p style={{ margin: '0 0 8px 0', fontSize: '13px' }}>
+                            <strong>✨ {t('dragDrop.imageModal.recommendedLabel')}:</strong>
+                        </p>
+                        <p style={{ margin: 0, fontSize: '13px', color: '#08979c' }}>
+                            {selectedDimensions.width} × {selectedDimensions.height} {t('dragDrop.imageModal.recommendedBoxes')}
+                        </p>
+                    </div>
+                    
+                    <p style={{ marginTop: '20px', marginBottom: '10px' }}>
+                        <strong>{t('dragDrop.imageModal.selectGridSize')}:</strong>
+                    </p>
+                    
+                    <Row gutter={16} align="middle">
+                        <Col span={12}>
+                            <label>{t('dragDrop.imageModal.widthLabel')}:</label>
+                            <InputNumber
+                                min={1}
+                                max={MAX_BOXES}
+                                value={selectedDimensions.width}
+                                onChange={(val) => setSelectedDimensions({ ...selectedDimensions, width: Math.min(val || selectedDimensions.width, MAX_BOXES) })}
+                                style={{ width: '100%' }}
+                            />
+                        </Col>
+                        <Col span={12}>
+                            <label>{t('dragDrop.imageModal.heightLabel')}:</label>
+                            <InputNumber
+                                min={1}
+                                max={MAX_BOXES}
+                                value={selectedDimensions.height}
+                                onChange={(val) => setSelectedDimensions({ ...selectedDimensions, height: Math.min(val || selectedDimensions.height, MAX_BOXES) })}
+                                style={{ width: '100%' }}
+                            />
+                        </Col>
+                    </Row>
+                    
+                    <p style={{ marginTop: '20px', fontSize: '12px', color: 'gray' }}>
+                        💡 {t('dragDrop.imageModal.tip')}
+                    </p>
+                </div>
+            </Modal>
         </>
         
     );

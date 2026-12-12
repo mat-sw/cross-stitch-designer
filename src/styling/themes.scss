@@ -1,0 +1,128 @@
+// src/styling/themes.scss
+// Zmienne tematyczne dla jasnego i ciemnego trybu
+
+:root {
+  // Kolory - tryb jasny (domyślny)
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #fafafa;
+  
+  --text-primary: #000000;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  
+  --border-color: #d9d9d9;
+  --border-light: #f0f0f0;
+  
+  --canvas-bg: rgba(240, 240, 240, 0.5);
+  --canvas-grid: #e0e0e0;
+  --canvas-grid-major: #b0b0b0;
+  
+  --button-bg: #1890ff;
+  --button-hover: #40a9ff;
+  --button-text: #ffffff;
+  
+  --input-bg: #ffffff;
+  --input-border: #d9d9d9;
+  --input-placeholder: #bfbfbf;
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 3px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 9px 28px rgba(0, 0, 0, 0.15);
+}
+
+// Zmienne tematyczne - tryb ciemny
+[data-theme="dark"] {
+  --bg-primary: #141414;
+  --bg-secondary: #1f1f1f;
+  --bg-tertiary: #262626;
+  
+  --text-primary: #ffffff;
+  --text-secondary: #d9d9d9;
+  --text-tertiary: #999999;
+  
+  --border-color: #434343;
+  --border-light: #303030;
+  
+  --canvas-bg: rgba(10, 10, 10, 0.25);
+  --canvas-grid: #2a2a2a;
+  --canvas-grid-major: #404040;
+  
+  --button-bg: #177ddc;
+  --button-hover: #1890ff;
+  --button-text: #ffffff;
+  
+  --input-bg: #1f1f1f;
+  --input-border: #434343;
+  --input-placeholder: #595959;
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 3px 6px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 9px 28px rgba(0, 0, 0, 0.6);
+}
+
+// Zastosuj do elementów
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+canvas {
+  background-color: var(--canvas-bg);
+}
+
+input[type="color"],
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    border-color: var(--input-border);
+    
+    &::placeholder {
+        color: var(--input-placeholder);
+    }
+}
+
+button {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    
+    // &:hover {
+    //     background-color: var(--button-hover);
+    // }
+}
+
+.ant-select-selector,
+.ant-input {
+    background-color: var(--input-bg) !important;
+    border-color: var(--input-border) !important;
+    color: var(--text-primary) !important;
+}
+
+.ant-select-item-option {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    
+    &:hover {
+        background-color: var(--bg-tertiary) !important;
+    }
+}
+
+.header,
+.section {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color);
+}
+
+.label-file-upload {
+    border-color: var(--border-color);
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    
+    &.drag-active {
+        background-color: var(--bg-secondary);
+        border-color: var(--button-bg);
+    }
+}

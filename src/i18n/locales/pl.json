@@ -1,0 +1,103 @@
+{
+  "header": {
+    "boxes": "Kwadraty",
+    "cm": "CM",
+    "apply": "Zastosuj",
+    "size": "Rozmiar",
+    "orientation": "Orientacja",
+    "height": "Wysokość",
+    "width": "Szerokość",
+    "selectColor": "Wybierz kolor",
+    "lineWidth": "Szerokość linii",
+    "erase": "Gumka",
+    "fill": "Pędzel",
+    "mobileAction": "Akcja mobilna",
+    "move": "Poruszanie",
+    "draw": "Rysowanie",
+    "download": "Pobierz",
+    "gridSizing": "Tryb zmiany rozmiaru gridu",
+    "drawingMode": "Tryb rysowania",
+    "language": "Język",
+    "clearCanvas": "Wyczyść planszę",
+    "clearCanvasTitle": "Wyczyść Planszę",
+    "confirmClearCanvas": "Czy na pewno chcesz wyczyścić całą planszę? Możesz ją przywrócić skrótem Ctrl+Z / ⌘+Z.",
+    "canvasCleared": "Plansza wyczyszczona!",
+    "yes": "Tak",
+    "no": "Nie",
+    "help": "Pomoc"
+  },
+  "help": {
+    "title": "Jak Używać Narzędzi",
+    "gridSizing": {
+      "title": "Tryb Rozmiaru Gridu",
+      "description": "Wybierz gotowy format (A4, A5, A6) w trybie CM albo ustaw własną szerokość i wysokość w boxach. Zmiana rozmiaru czyści planszę; Ctrl+Z / ⌘+Z przywraca poprzedni wzór."
+    },
+    "drawingMode": {
+      "title": "Tryb Rysowania",
+      "description": "Przełączaj się między trybem Pędzla (fioletowy) a trybem Gumki (brązowy). W trybie Pędzla rysując wybranym kolorem. W trybie Gumki usuwasz to, co narysowałeś."
+    },
+    "clearCanvas": {
+      "title": "Wyczyść Planszę",
+      "description": "Czyści całą planszę po potwierdzeniu. Zmiana zdania? Naciśnij Ctrl+Z / ⌘+Z."
+    },
+    "colorPicker": {
+      "title": "Wybór Koloru",
+      "description": "Kliknij na pole wejściowe koloru, aby otworzyć selektor kolorów i wybrać kolor pędzla. Bieżący kolor jest pokazany w podglądzie."
+    },
+    "lineWidth": {
+      "title": "Szerokość Linii",
+      "description": "Dostosuj grubość uderzeń pędzla za pomocą suwaka. Zakres od 0,5 do 5 pikseli. Szersze linie są bardziej widoczne z odległości."
+    },
+    "download": {
+      "title": "Pobierz",
+      "description": "Eksportuj swoją ukończoną planszę rysunkową jako plik obrazu PNG. Pobiera się do domyślnego folderu pobierania."
+    },
+    "theme": {
+      "title": "Przełącznik Motywu",
+      "description": "Przełączaj się między trybem jasnym a trybem ciemnym. Przełącznik w górnym rzędzie zmienia całą stylizację interfejsu dla wygodnego przeglądania w różnych warunkach oświetlenia."
+    },
+    "language": {
+      "title": "Wybór Języka",
+      "description": "Wybierz między angielskim (🇬🇧) a polskim (🇵🇱). Cały interfejs i cały tekst pomocy zaktualizują się natychmiast."
+    },
+    "dragDrop": {
+      "title": "Wgranie Obrazu",
+      "description": "Przeciągnij i upuść plik obrazu na planszę lub użyj przycisku przesyłania, aby zaimportować obraz. Obraz zostanie przetworzony i zmapowany do twojej siatki do śledzenia."
+    },
+    "shortcuts": {
+      "title": "Skróty Klawiaturowe i Kontrolki",
+      "description": "Szybkie sposoby na kontrolę aplikacji:",
+      "undo": "Cofnij ostatnią czynność (także wgranie obrazu, czyszczenie i zmianę rozmiaru)"
+    }
+  },
+  "dragDrop": {
+    "dragHere": "Przeciągnij tutaj obraz lub",
+    "clickUpload": "Kliknij aby wgrać",
+    "incorrectFormat": "Nieprawidłowy format pliku. Akceptowane są tylko pliki obrazów.",
+    "uploadSuccess": "Obraz wgrany i przetworzony pomyślnie",
+    "loadFailed": "Dostarczony plik nie mógł być załadowany jako obraz",
+    "imageModal": {
+      "title": "Konfiguracja rozmiaru obrazu",
+      "originalSize": "Oryginalny rozmiar obrazu",
+      "selectGridSize": "Wybierz rozmiar gridu docelowego (kwadraty)",
+      "recommendedLabel": "Rekomendowany rozmiar",
+      "recommendedBoxes": "kwadratów (obliczony automatycznie)",
+      "widthLabel": "Szerokość (kwadraty)",
+      "heightLabel": "Wysokość (kwadraty)",
+      "processButton": "Przetwórz obraz",
+      "cancelButton": "Anuluj",
+      "tip": "Wskazówka: Wybierz wymiary pasujące do obecnych ustawień canvas'a dla najlepszych rezultatów. Większe gridy = prostsze wzory, mniejsze gridy = więcej szczegółów."
+    }
+  },
+  "sizes": {
+    "a4": "A4",
+    "a5": "A5",
+    "a6": "A6",
+    "portrait": "Portret",
+    "landscape": "Krajobraz"
+  },
+  "theme": {
+    "light": "☀️ Tryb jasny",
+    "dark": "🌙 Tryb ciemny"
+  }
+}

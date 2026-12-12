@@ -1,0 +1,103 @@
+{
+  "header": {
+    "boxes": "Boxes",
+    "cm": "CM",
+    "apply": "Apply",
+    "size": "Size",
+    "orientation": "Orientation",
+    "height": "Height",
+    "width": "Width",
+    "selectColor": "Select color",
+    "lineWidth": "Line width",
+    "erase": "Erase",
+    "fill": "Fill",
+    "mobileAction": "Mobile action",
+    "move": "Move",
+    "draw": "Draw",
+    "download": "Download",
+    "gridSizing": "Grid Sizing Mode",
+    "drawingMode": "Drawing Mode",
+    "language": "Language",
+    "clearCanvas": "Clear Canvas",
+    "clearCanvasTitle": "Clear Canvas",
+    "confirmClearCanvas": "Are you sure you want to clear the entire canvas? You can bring it back with Ctrl+Z / ⌘+Z.",
+    "canvasCleared": "Canvas cleared!",
+    "yes": "Yes",
+    "no": "No",
+    "help": "Help"
+  },
+  "help": {
+    "title": "How to Use Tools",
+    "gridSizing": {
+      "title": "Grid Sizing Mode",
+      "description": "Choose a predefined paper size (A4, A5, A6) in CM mode, or set custom width/height in boxes. Changing the size clears the canvas; Ctrl+Z / ⌘+Z restores the previous pattern."
+    },
+    "drawingMode": {
+      "title": "Drawing Mode",
+      "description": "Toggle between Brush mode (purple) and Eraser mode (brown). When in Brush mode, you draw with the selected color. In Eraser mode, you remove what you've drawn."
+    },
+    "clearCanvas": {
+      "title": "Clear Canvas",
+      "description": "Empties the whole canvas after confirmation. Changed your mind? Press Ctrl+Z / ⌘+Z."
+    },
+    "colorPicker": {
+      "title": "Color Picker",
+      "description": "Click on the color input field to open the color picker and choose your brush color. The current color is shown in the preview."
+    },
+    "lineWidth": {
+      "title": "Line Width",
+      "description": "Adjust the thickness of your brush strokes using the slider. Range from 0.5 to 5 pixels. Wider lines are more visible from a distance."
+    },
+    "download": {
+      "title": "Download",
+      "description": "Export your completed canvas drawing as a PNG image file. Downloads to your default downloads folder."
+    },
+    "theme": {
+      "title": "Theme Toggle",
+      "description": "Switch between Light and Dark mode. The toggle in the top row changes the entire interface theme for comfortable viewing in different lighting conditions."
+    },
+    "language": {
+      "title": "Language Selection",
+      "description": "Choose between English (🇬🇧) and Polish (🇵🇱). The entire interface and all help text will update instantly."
+    },
+    "dragDrop": {
+      "title": "Image Upload",
+      "description": "Drag and drop an image file onto the canvas or use the upload button to import an image. The image will be processed and mapped to your grid for tracing."
+    },
+    "shortcuts": {
+      "title": "Keyboard Shortcuts & Controls",
+      "description": "Quick ways to control the application:",
+      "undo": "Undo the last action (also image upload, clearing and size change)"
+    }
+  },
+  "dragDrop": {
+    "dragHere": "Drag and drop your image here or",
+    "clickUpload": "Click to upload",
+    "incorrectFormat": "Incorrect file format. Only image files are accepted.",
+    "uploadSuccess": "Image uploaded and processed successfully",
+    "loadFailed": "The provided file couldn't be loaded as an Image media",
+    "imageModal": {
+      "title": "Image Size Configuration",
+      "originalSize": "Original Image Size",
+      "selectGridSize": "Select Target Grid Size (boxes/squares)",
+      "recommendedLabel": "Recommended size",
+      "recommendedBoxes": "boxes (auto-calculated)",
+      "widthLabel": "Width (boxes)",
+      "heightLabel": "Height (boxes)",
+      "processButton": "Process Image",
+      "cancelButton": "Cancel",
+      "tip": "Tip: Choose dimensions that match your current canvas settings for best results. Larger grids = simpler patterns, smaller grids = more details."
+    }
+  },
+  "sizes": {
+    "a4": "A4",
+    "a5": "A5",
+    "a6": "A6",
+    "portrait": "Portrait",
+    "landscape": "Landscape"
+  },
+  "theme": {
+    "light": "☀️ Light Mode",
+    "dark": "🌙 Dark Mode"
+  }
+}

@@ -1,43 +1,36 @@
-import React, { useState } from 'react';
-import { Col, InputNumber, Row, Slider } from 'antd';
+import { useEffect, useState } from 'react';
+import { InputNumber, Slider } from 'antd';
 
 type DecimalStepArgType = {
-    default_ : number,
-    setVal : Function,
+    value : number,
+    setVal : (value: number) => void,
     min : number,
     max : number,
     step : number
 }
 
-export default function DecimalStep({ default_, setVal, min, max, step} : Readonly<DecimalStepArgType>) {
-    const [inputValue, setInputValue] = useState<number>(default_);
+export default function DecimalStep({ value, setVal, min, max, step} : Readonly<DecimalStepArgType>) {
+    // Local value moves with the slider while dragging; the app state is updated once, on release
+    const [inputValue, setInputValue] = useState<number>(value);
+    // Follow outside changes (undo, image import)
+    useEffect(() => setInputValue(value), [value]);
 
-    const onChange = (value : number | null) => {
-        if (isNaN(value!)) {
-            return;
-        }
-        setVal(value);
-        setInputValue(value!);
-    };
     return (
-        <div className='decimal-slider-combined'>
-            <Row>
-                <Col span={12}>
-                    <Slider
-                        min={min} max={max}
-                        onChange={onChange} step={step}
-                        value={typeof(inputValue) === 'number' ? inputValue : min}
-                    />
-                </Col>
-                <Col >
-                    <InputNumber
-                        min={min} max={max}
-                        style={{ margin: '0 1em', }}
-                        step={step} onChange={onChange}
-                        value={typeof(inputValue) === 'number' ? inputValue : min}
-                    />
-                </Col>
-            </Row>
+        <div className='decimal-slider-combined' style={{ display: 'flex', flexWrap: 'wrap' }}>
+            <Slider
+                min={min} max={max} step={step}
+                value={inputValue}
+                onChange={setInputValue}
+                onChangeComplete={setVal}
+                style={{ width : '100%' }}
+            />
+            <InputNumber
+                min={min} max={max}
+                style={{ margin: '0 1em', }}
+                step={step}
+                onChange={(v) => { if (v !== null) setVal(v); }}
+                value={inputValue}
+            />
         </div>
     );
 };

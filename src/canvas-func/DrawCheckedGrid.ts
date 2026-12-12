@@ -8,14 +8,17 @@ type GridType = {
     size? : SizeValues,
     width? : number,
     height? : number,
-    step : number
+    step : number,
+    ctx? : CanvasRenderingContext2D
 }
 
-export default function DrawGrid({units, sizingType, orientation, size, width, height, step} : GridType) {
+export default function DrawGrid({units, sizingType, orientation, size, width, height, step, ctx: providedCtx} : GridType) {
 
     const canvasB = document.getElementById(canvasBackID) as HTMLCanvasElement;
     const canvasF = document.getElementById(canvasFrontID) as HTMLCanvasElement;
-    const ctx = canvasB.getContext("2d");
+    const ctx = providedCtx || canvasB?.getContext("2d");
+
+    if (!canvasB || !canvasF || !ctx) return;
 
     if (sizingType && orientation && size && units) {
         canvasB.width = pageSizes[size][orientation][units].width * mmToPx;
@@ -39,37 +42,41 @@ export default function DrawGrid({units, sizingType, orientation, size, width, h
         canvasF.style.height = 5**2 * height + "mm";
 
     } else {
-        ctx?.reset()
-        canvasB.width = 0
-        canvasB.height = 0
-        canvasF.width = 0
-        canvasF.height = 0
+        ctx.clearRect(0, 0, canvasB.width, canvasB.height);
+        canvasB.width = 0;
+        canvasB.height = 0;
+        canvasF.width = 0;
+        canvasF.height = 0;
 
-        canvasB.style.width = 0 + 'mm'
-        canvasB.style.height = 0 + 'mm'
-        canvasF.style.width = 0 + 'mm'
-        canvasF.style.height = 0 + 'mm'
+        canvasB.style.width = '0px';
+        canvasB.style.height = '0px';
+        canvasF.style.width = '0px';
+        canvasF.style.height = '0px';
+        return;
     }
-    ctx!.beginPath();
-    ctx!.fillStyle = 'white';
-    ctx!.fillRect(0, 0, canvasB.width, canvasB.height);
-    ctx!.stroke();
-    ctx!.strokeStyle = 'gray';
+    
+    // Wyczyść canvas przed rysowaniem
+    ctx.clearRect(0, 0, canvasB.width, canvasB.height);
+    ctx.beginPath();
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, canvasB.width, canvasB.height);
+    ctx.stroke();
+    ctx.strokeStyle = 'gray';
 
     for (let x = step, i = 1; x < canvasB.width; x += step, i++) {
-        if (i % 5 === 0) ctx!.lineWidth = 1;
-        else ctx!.lineWidth = .3;
-        ctx!.beginPath();
-        ctx!.moveTo(x, 0);
-        ctx!.lineTo(x, canvasB.height);
-        ctx!.stroke();
+        if (i % 5 === 0) ctx.lineWidth = 1;
+        else ctx.lineWidth = .3;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvasB.height);
+        ctx.stroke();
     }
     for (let y = step, i = 1; y < canvasB.height; y += step, i++) {
-        if (i % 5 === 0) ctx!.lineWidth = 1;
-        else ctx!.lineWidth = .3;
-        ctx!.beginPath();
-        ctx!.moveTo(0, y);
-        ctx!.lineTo(canvasB.width, y);
-        ctx!.stroke();
+        if (i % 5 === 0) ctx.lineWidth = 1;
+        else ctx.lineWidth = .3;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvasB.width, y);
+        ctx.stroke();
     }
 }

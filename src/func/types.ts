@@ -30,8 +30,3 @@ export type XArgType = {
     lineWidth: number,
     type: CanvasActionType,
 }
-export type BoxArgType = {
-    x : number,
-    y: number,
-    type: CanvasActionType,
-}

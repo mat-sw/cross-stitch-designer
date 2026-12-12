@@ -1,14 +1,14 @@
-import { SafetyCertificateOutlined } from '@ant-design/icons';
 import { Space } from 'antd';
+import { ShieldCheck } from 'lucide-react';
 
 
 export default function Footer() {
 
     return (
         <div className="footer">
-            <Space>
+            <Space >
                 Mateusz Świercz
-                <SafetyCertificateOutlined />
+                <ShieldCheck size={18} style={{margin: 'auto 0'}}/>
             </Space>            
         </div>
     )

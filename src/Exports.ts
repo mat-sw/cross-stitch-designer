@@ -1,4 +1,4 @@
-import { BoxArgType, CanvasActionType, Color, XArgType } from "./func/types";
+import { CanvasActionType, Color, XArgType } from "./func/types";
 
 export const mmToPx = 3.7795275591;
 
@@ -11,12 +11,6 @@ export class X {
     state: { x: number; y: number; color: Color; lineWidth: number; type: CanvasActionType; };
     constructor ({x, y, color, lineWidth, type} : XArgType) {
         this.state = {x: x, y: y, color: color, lineWidth: lineWidth, type: type}
-    }
-}
-export class Box {
-    state: { x: number; y: number; type: CanvasActionType; };
-    constructor ({x, y, type} : BoxArgType) {
-        this.state = {x: x, y: y, type: type}
     }
 }
 
