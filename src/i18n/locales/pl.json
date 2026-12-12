@@ -5,7 +5,10 @@
   "header": {
     "undo": "Cofnij",
     "download": "Pobierz wzór",
-    "downloadTip": "Obraz PNG z siatką, gotowy do druku",
+    "downloadTip": "Pobierz jako PNG, PDF lub SVG",
+    "downloadPng": "Obraz PNG",
+    "downloadPdf": "PDF, gotowy do druku",
+    "downloadSvg": "SVG, grafika wektorowa",
     "language": "Język",
     "darkMode": "Tryb ciemny",
     "help": "Pomoc",
@@ -106,9 +109,16 @@
   },
   "footer": {
     "author": "Mateusz Świercz",
+    "version": "Wersja aplikacji",
     "code": "Kod na GitHubie",
     "codeShort": "GitHub",
     "sponsor": "Wesprzyj"
+  },
+  "numbers": {
+    "label": "Numeracja",
+    "add": "Dodaj numerację",
+    "remove": "Usuń numerację",
+    "hint": "Liczby co 10 krzyżyków, także w PDF i SVG"
   },
   "stage": {
     "zoom": "Powiększenie",
@@ -134,7 +144,7 @@
     "photo": "Wzór ze zdjęcia",
     "photoText": "Zdjęcie zamienia się w krzyżyki w wybranym rozmiarze. Nie opuszcza przeglądarki. Możesz też wkleić obraz ze schowka (Ctrl+V / ⌘V)",
     "download": "Pobierz wzór",
-    "downloadText": "Zapisuje kanwę z siatką jako obraz, gotowy do druku",
+    "downloadText": "Zapisuje wzór jako obraz PNG, jako PDF do wydruku w rzeczywistym rozmiarze (5 mm na krzyżyk) albo jako wektorowy plik SVG",
     "or": "lub",
     "undoText": "cofa ostatni krok, także import, czyszczenie i zmianę rozmiaru"
   },

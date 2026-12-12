@@ -6,6 +6,7 @@ import ToolSwitch from '../controls/ToolSwitch';
 import ColorField from '../controls/ColorField';
 import CanvasSettings from '../controls/CanvasSettings';
 import FabricField from '../controls/FabricField';
+import NumbersField from '../controls/NumbersField';
 import PhotoDrop from '../controls/PhotoDrop';
 import ClearCanvas from '../controls/ClearCanvas';
 import LanguageSwitch from '../controls/LanguageSwitch';
@@ -55,6 +56,7 @@ export default function Dock() {
                     </div>
                     <Section label={t('canvas.label')}><CanvasSettings /></Section>
                     <Section label={t('fabric.label')}><FabricField /></Section>
+                    <Section label={t('numbers.label')}><NumbersField /></Section>
                     <Section label={t('photo.label')}><PhotoDrop /></Section>
                     <LegendColumn short />
                     <div className="sheet__prefs">

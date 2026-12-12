@@ -5,7 +5,10 @@
   "header": {
     "undo": "Undo",
     "download": "Download pattern",
-    "downloadTip": "PNG image with the grid, ready to print",
+    "downloadTip": "Download as PNG, PDF or SVG",
+    "downloadPng": "PNG image",
+    "downloadPdf": "PDF, ready to print",
+    "downloadSvg": "SVG, scalable vector",
     "language": "Language",
     "darkMode": "Dark mode",
     "help": "Help",
@@ -102,9 +105,16 @@
   },
   "footer": {
     "author": "Mateusz Świercz",
+    "version": "App version",
     "code": "Code on GitHub",
     "codeShort": "GitHub",
     "sponsor": "Sponsor"
+  },
+  "numbers": {
+    "label": "Numbering",
+    "add": "Add numbering",
+    "remove": "Remove numbering",
+    "hint": "Numbers every 10 crosses, also in the PDF and SVG"
   },
   "stage": {
     "zoom": "Zoom",
@@ -130,7 +140,7 @@
     "photo": "Pattern from a photo",
     "photoText": "A photo is turned into crosses at the size you choose. It never leaves your browser. You can also paste an image from the clipboard (Ctrl+V / ⌘V)",
     "download": "Download pattern",
-    "downloadText": "Saves the canvas with its grid as an image, ready to print",
+    "downloadText": "Saves the pattern as a PNG image, as a PDF to print at real size (5 mm per cross) or as an SVG vector file",
     "or": "or",
     "undoText": "undoes the last step, including import, clearing and resizing"
   },

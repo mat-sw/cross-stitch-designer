@@ -23,6 +23,8 @@ export interface CanvasState extends Sizing {
     mobileAction: boolean;
     /** Aida colour: a view setting, not part of undo history. */
     fabric: Fabric;
+    /** Ruler numbers on the canvas and in the PDF/SVG export: a view setting, not part of undo history. */
+    numbers: boolean;
     board: X[];
     history: Snapshot[];
     /** Bumped whenever the board is replaced wholesale, so MyCanvas repaints everything. */
@@ -36,6 +38,7 @@ export interface CanvasActions {
     setPicking: (picking: boolean) => void;
     setMobileAction: (mobileAction: boolean) => void;
     setFabric: (fabric: Fabric) => void;
+    setNumbers: (numbers: boolean) => void;
     /** Changes the grid and clears the board (undoable). */
     setSizing: (patch: Partial<Sizing>) => void;
     /** Single-cell edit; the caller paints the canvas itself (undoable). */
@@ -65,6 +68,7 @@ const initialState: CanvasState = {
     preSizes: true,
     mobileAction: true,
     fabric: 'ecru',
+    numbers: true,
     board: [],
     history: [],
     redrawKey: 0,
@@ -88,6 +92,7 @@ export function CanvasProvider({ children }: { children: ReactNode }) {
         setPicking: (picking) => setState(prev => ({ ...prev, picking })),
         setMobileAction: (mobileAction) => setState(prev => ({ ...prev, mobileAction })),
         setFabric: (fabric) => setState(prev => ({ ...prev, fabric })),
+        setNumbers: (numbers) => setState(prev => ({ ...prev, numbers })),
         setSizing: (patch) => setState(prev => {
             // picking what is already selected changes nothing, so it must not wipe the board or add an undo step
             if ((Object.keys(patch) as (keyof Sizing)[]).every(k => prev[k] === patch[k])) return prev;

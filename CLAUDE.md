@@ -43,12 +43,18 @@ Deployed to GitHub Pages (static `dist/`) by `.github/workflows/deploy.yml` on e
   `pixelsToBoard` → `loadImage`.
 - `src/canvas-func/` — drawing helpers: `DrawCheckedGrid` (also resizes both canvases), `DrawX` (`drawCross`),
   `Erase`, `ImageScaling`.
+  Vector export: `vector.ts` is pure geometry → SVG / PDF (no DOM, no app imports, so a node script can run it; grid lines
+  are pre-mixed with the fabric colour, the PDF writer is hand-rolled, no dependency); `exportPattern.ts` adapts the app
+  state to it and is lazy-loaded from `Header` (PNG still comes straight from the canvases). `numbers` (view setting like
+  `fabric`, `controls/NumbersField`) turns the ruler numbers on screen and in PDF/SVG on/off; PNG never has them.
+  Grid ink/opacities (`aida()`) and `CROSS_HALF` are shared by the canvas and the vector code: change them in one place.
 - `src/hooks/` — `useLegend` (colour counts derived from `board`, memoised), `useNumberFormat`, `useSponsorReminder`.
 - Pipette: `picking` in `CanvasContext` (tool `pick` in `ToolSwitch`, Alt+click with any tool) takes a cross's colour from `board` in `MyCanvas`; the screen pipette (`EyeDropper`, Chromium only) lives in `controls/ColorPanel`.
 - `src/sponsor/` — post-download sponsor reminder: pure logic in `reminder.ts` (localStorage key
   `wyszywanko.sponsor`), `SponsorToast.tsx`. `src/colors/` — CIE Lab / CIEDE2000 and the thread catalogues: one JSON per brand in
   `colors/data/` (`{id, brand, threads: [{code, name: {en, pl}, hex}]}`, only DMC so far), lazy-loaded by `loadCatalogue()` from `App`;
   `useThreadLabel()` names the nearest thread in the UI language, `controls/ColorPanel` is the colour popover (thread grid + free picker).
+- Footer shows the app version: `__APP_VERSION__` (vite `define`, from `git describe --tags`; CI checks out with `fetch-depth: 0` for it).
 - `scripts/check-*.ts` — assert-based self-checks, run with `node scripts/check-sponsor.ts` etc.
 - `src/components/DebugPanel.tsx` — dev-only (`import.meta.env.DEV`) memory/board counter; not in the prod bundle.
 - `src/Exports.ts` — constants (`mmToPx`, `unit` = one cell = 5 mm in px, paper sizes A4–A6, `fabrics`) and the `X`

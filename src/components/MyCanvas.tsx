@@ -2,23 +2,19 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import DrawX from "../canvas-func/DrawX";
 import DrawGrid from "../canvas-func/DrawCheckedGrid";
 import Erase from "../canvas-func/Erase";
-import { canvasBackID, canvasFrontID, mmToPx, unit, X } from "../Exports";
+import { canvasBackID, canvasFrontID, mmToPx, RULER_LEFT, RULER_TOP, unit, X } from "../Exports";
 import { gridSize } from "../func/gridSize";
 import { toHex } from "../func/colors";
 
 import '../styling/canvas.scss';
 import { useCanvas } from "../context/CanvasContext";
 
-// Space the rulers take: numbers every 10 crosses along the left and the top, like a printed chart
-const RULER_LEFT = 24;
-const RULER_TOP = 20;
-
 export default function MyCanvas({ zoom = 1, fit = false }: { zoom?: number; fit?: boolean }) {
     const canvasFront = useRef<HTMLCanvasElement>(null);
     const markerRef = useRef<HTMLDivElement>(null);
     const tagRef = useRef<HTMLSpanElement>(null);
     const { state, actions } = useCanvas();
-    const { mobileAction, size, color, lineWidth, orientation, preSizes: sizingType, boxesHeight: height, boxesWidth: width, board, draw, picking, redrawKey, fabric } = state;
+    const { mobileAction, size, color, lineWidth, orientation, preSizes: sizingType, boxesHeight: height, boxesWidth: width, board, draw, picking, redrawKey, fabric, numbers } = state;
     const { applyBoard, undo, setColor, setDraw } = actions;
 
     // Event handlers read the latest board without being re-bound on every change
@@ -142,8 +138,10 @@ export default function MyCanvas({ zoom = 1, fit = false }: { zoom?: number; fit
     }, []);
 
     const { cols, rows, widthMm, heightMm } = gridSize(state);
-    const frameW = RULER_LEFT + widthMm * mmToPx;
-    const frameH = RULER_TOP + heightMm * mmToPx;
+    const left = numbers ? RULER_LEFT : 0;
+    const top = numbers ? RULER_TOP : 0;
+    const frameW = left + widthMm * mmToPx;
+    const frameH = top + heightMm * mmToPx;
     // "Fit to screen": the zoom at which the whole frame fits the scroll area (never above 100%)
     const boxRef = useRef<HTMLDivElement>(null);
     const [fitZoom, setFitZoom] = useState(1);
@@ -170,12 +168,12 @@ export default function MyCanvas({ zoom = 1, fit = false }: { zoom?: number; fit
     return (
         <div className="zoom-box" ref={boxRef} style={{ width: frameW * z, height: frameH * z }}>
             <div className={`frame frame--${fabric}`} id="canvas-section"
-                style={{ width: frameW, height: frameH, transform: z === 1 ? undefined : `scale(${z})` }}>
-                {marks(cols).map(n => (
-                    <span key={`c${n}`} className="ruler ruler--col" aria-hidden="true" style={{ left: RULER_LEFT + n * unit - 12 }}>{n}</span>
+                style={{ width: frameW, height: frameH, padding: `${top}px 0 0 ${left}px`, transform: z === 1 ? undefined : `scale(${z})` }}>
+                {numbers && marks(cols).map(n => (
+                    <span key={`c${n}`} className="ruler ruler--col" aria-hidden="true" style={{ left: left + n * unit - 12 }}>{n}</span>
                 ))}
-                {marks(rows).map(n => (
-                    <span key={`r${n}`} className="ruler ruler--row" aria-hidden="true" style={{ top: RULER_TOP + n * unit - 8 }}>{n}</span>
+                {numbers && marks(rows).map(n => (
+                    <span key={`r${n}`} className="ruler ruler--row" aria-hidden="true" style={{ top: top + n * unit - 8 }}>{n}</span>
                 ))}
                 <div className="fabric">
                     <canvas id={canvasBackID}></canvas>

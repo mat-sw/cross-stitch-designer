@@ -6,6 +6,7 @@ import ColorField from '../controls/ColorField';
 import WidthField from '../controls/WidthField';
 import CanvasSettings from '../controls/CanvasSettings';
 import FabricField from '../controls/FabricField';
+import NumbersField from '../controls/NumbersField';
 import PhotoDrop from '../controls/PhotoDrop';
 import ClearCanvas from '../controls/ClearCanvas';
 
@@ -20,6 +21,7 @@ export default function Sidebar({ onHide }: { onHide: () => void }) {
             <WidthField />
             <Section label={t('canvas.label')}><CanvasSettings /></Section>
             <Section label={t('fabric.label')}><FabricField /></Section>
+            <Section label={t('numbers.label')}><NumbersField /></Section>
             <Section label={t('photo.label')}><PhotoDrop /></Section>
             <div className="side__bottom"><ClearCanvas /></div>
         </aside>

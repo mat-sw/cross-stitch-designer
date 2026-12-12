@@ -1,4 +1,4 @@
-import { canvasBackID, canvasFrontID, fabrics, mmToPx, pageSizes } from "../Exports";
+import { aida, canvasBackID, canvasFrontID, fabrics, mmToPx, pageSizes } from "../Exports";
 import { Fabric, OrientationValues, SizeValues, UnitsValues } from "../func/types";
 
 type GridType = {
@@ -58,7 +58,8 @@ export default function DrawGrid({units, sizingType, orientation, size, width, h
     
     // Aida: fabric colour, a hairline grid (heavier every 5th line, one box) and a hole at each crossing.
     const { bg, dark } = fabrics[fabric];
-    const ink = dark ? '255,255,255' : '96,78,52';
+    const a = aida(dark);
+    const ink = a.ink.join(',');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, canvasB.width, canvasB.height);
 
@@ -76,10 +77,10 @@ export default function DrawGrid({units, sizingType, orientation, size, width, h
         ctx.lineWidth = 1;
         ctx.stroke();
     };
-    strokeLines(false, `rgba(${ink},${dark ? .07 : .10})`);
-    strokeLines(true, `rgba(${ink},${dark ? .20 : .30})`);
+    strokeLines(false, `rgba(${ink},${a.minor})`);
+    strokeLines(true, `rgba(${ink},${a.major})`);
 
-    ctx.fillStyle = `rgba(${ink},${dark ? .16 : .28})`;
+    ctx.fillStyle = `rgba(${ink},${a.dot})`;
     ctx.beginPath();
     [0, ...xs].forEach(x => [0, ...ys].forEach(y => { ctx.moveTo(x + 1.1, y); ctx.arc(x, y, 1.1, 0, Math.PI * 2); }));
     ctx.fill();

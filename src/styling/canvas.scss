@@ -6,7 +6,7 @@
 
 .frame {
   position: relative;
-  padding: 20px 0 0 24px; // = RULER_TOP / RULER_LEFT in MyCanvas.tsx
+  padding: 20px 0 0 24px; // default; MyCanvas sets it inline from RULER_TOP / RULER_LEFT (0 without numbering)
   transform-origin: 0 0;
   // cursor marker and its tag follow the fabric, not the theme
   --cur: #1c1a17;

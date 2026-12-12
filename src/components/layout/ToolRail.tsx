@@ -6,6 +6,7 @@ import ToolSwitch from '../controls/ToolSwitch';
 import ColorField from '../controls/ColorField';
 import CanvasSettings from '../controls/CanvasSettings';
 import FabricField from '../controls/FabricField';
+import NumbersField from '../controls/NumbersField';
 import ClearCanvas from '../controls/ClearCanvas';
 import { usePhotoImport } from '../import/PhotoImport';
 import IconButton from '../ui/IconButton';
@@ -42,6 +43,7 @@ export default function ToolRail({ onHide }: { onHide: () => void }) {
                         </div>
                         <CanvasSettings />
                         <Section label={t('fabric.label')}><FabricField /></Section>
+                        <Section label={t('numbers.label')}><NumbersField /></Section>
                     </div>
                 }
             >

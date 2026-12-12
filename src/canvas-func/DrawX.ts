@@ -31,7 +31,9 @@ export function drawCross(ctx: CanvasRenderingContext2D, color: string, cx: numb
     ctx.stroke();
 }
 
+/** A stroke reaches 33 % of the cell from the centre: 66 % of the cell wide, so a 5 px stroke stays inside its cell. */
+export const CROSS_HALF = 0.33;
+
 export default function DrawX({color, lineWidth, x, y, unit, ctx} : DrawType) {
-    // 66 % of the cell: reads as thread on fabric, and even a 5 px stroke stays inside its cell
-    drawCross(ctx, color, x + 0.5 * unit, y + 0.5 * unit, unit * 0.33, lineWidth);
+    drawCross(ctx, color, x + 0.5 * unit, y + 0.5 * unit, unit * CROSS_HALF, lineWidth);
 }

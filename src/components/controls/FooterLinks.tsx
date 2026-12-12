@@ -8,7 +8,10 @@ export default function FooterLinks({ short = false }: { short?: boolean }) {
     const { t } = useTranslation();
     return (
         <footer className="footlinks">
-            <span>{t('footer.author')}</span>
+            <span className="footlinks__author">
+                {t('footer.author')}
+                <span className="footlinks__ver mono" title={t('footer.version')}>{__APP_VERSION__}</span>
+            </span>
             <span className="footlinks__links">
                 <a href={REPO_URL} target="_blank" rel="noopener noreferrer">{t(short ? 'footer.codeShort' : 'footer.code')}</a>
                 <a href={SPONSOR_URL} target="_blank" rel="noopener noreferrer" className="footlinks__sponsor">

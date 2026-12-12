@@ -14,6 +14,18 @@ export const fabrics: Record<Fabric, { bg: string; dark: boolean }> = {
     black: { bg: '#23211f', dark: true },
 };
 
+/** Aida grid ink and opacities (hairlines, every 5th line, holes). Shared by the canvas and the vector export. */
+export const aida = (dark: boolean) => ({
+    ink: dark ? [255, 255, 255] : [96, 78, 52],
+    minor: dark ? .07 : .10,
+    major: dark ? .20 : .30,
+    dot: dark ? .16 : .28,
+});
+
+/** Space the rulers take: numbers every 10 crosses along the left and the top, like a printed chart. */
+export const RULER_LEFT = 24;
+export const RULER_TOP = 20;
+
 export class X {
     state: { x: number; y: number; color: Color; lineWidth: number; type: CanvasActionType; };
     constructor ({x, y, color, lineWidth, type} : XArgType) {
