@@ -148,17 +148,18 @@
     "pixels": "{{w}} × {{h}} px"
   },
   "sponsor": {
-    "label": "Support the author",
+    "label": "Support me",
     "button": "Sponsor",
     "optOut": "Don't show again",
     "close": "Close",
     "texts": [
-      "Enjoyed designing? A coffee at the desk fuels the next feature",
-      "Pattern done, like reaching the summit. And tea tastes best up there",
-      "Stitch by stitch you get a pattern. Coin by coin I get a new feature",
-      "Needle threaded, pattern downloaded. Maybe a little support for the trail?",
-      "Like the app? Lunch at the mountain hut for the author, and it gets even better",
-      "This pattern was free and it should stay that way. You can help"
+      "Pattern done, just thread the needle. Now you can support me",
+      "Nobody has to pay for design help. But if you want to, you can support me",
+      "The pattern is yours. Let your $ be mine. Every donation supports my work",
+      "Did it count the crosses for you? Support me if you want more tools like this",
+      "The pattern is yours and the app is free. If you like, you can chip in for its upkeep",
+      "This pattern was free and it should stay that way. You can help",
+      "Like the app? Lunch at the mountain hut for me, and it gets even better"
     ]
   },
   "panels": {

@@ -152,17 +152,18 @@
     "pixels": "{{w}} × {{h}} px"
   },
   "sponsor": {
-    "label": "Wesprzyj autora",
+    "label": "Wesprzyj mnie",
     "button": "Wesprzyj",
     "optOut": "Nie pokazuj więcej",
     "close": "Zamknij",
     "texts": [
-      "Fajnie się projektowało? Kawa przy biurku to paliwo na kolejną funkcję",
-      "Wzór gotowy jak widok ze szczytu. A herbata na górze smakuje najlepiej",
-      "Krzyżyk do krzyżyka i jest wzór. Złotówka do złotówki i jest nowa funkcja",
-      "Igła nawleczona, wzór pobrany. Może drobne wsparcie na szlak?",
-      "Podoba się aplikacja? Obiad w schronisku dla autora i będzie jeszcze lepsza",
-      "Ten wzór powstał za darmo i niech tak zostanie. Możesz w tym pomóc"
+      "Wzór gotowy, tylko nawlec igłę. Teraz możesz mnie wesprzeć",
+      "Za pomoc w projektowaniu nikt nie musi płacić. Jeśli chcesz, możesz mnie jednak wesprzeć",
+      "Wzór jest Twój. Niech Twój $ będzie mój. Każda wpłata wspiera moją pracę",
+      "Policzyło krzyżyki za Ciebie? Wesprzyj mnie, jeśli chcesz, żeby było więcej takich narzędzi",
+      "Wzór jest Twój, aplikacja jest darmowa. Jeśli chcesz, możesz dorzucić się do jej utrzymania",
+      "Ten wzór powstał za darmo i niech tak zostanie. Możesz w tym pomóc",
+      "Podoba się aplikacja? Obiad w schronisku dla mnie i będzie jeszcze lepsza"
     ]
   },
   "panels": {
