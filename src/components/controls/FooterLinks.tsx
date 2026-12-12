@@ -1,7 +1,7 @@
 import { Heart } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-export const REPO_URL = 'https://github.com/mat-sw/frontend-crossed-sewing';
+export const REPO_URL = 'https://github.com/mat-sw/cross-stitch-designer';
 export const SPONSOR_URL = 'https://github.com/sponsors/mat-sw';
 
 export default function FooterLinks({ short = false }: { short?: boolean }) {
