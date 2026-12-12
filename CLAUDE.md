@@ -19,19 +19,40 @@ Planned deployment: GitHub Pages (static `dist/`).
 - `src/context/CanvasContext.tsx` — all app state, read via `useCanvas()`. `board` is the list of drawn crosses;
   `history` is an undo stack of snapshots (board + grid sizing, max 50). Every board change goes through an action
   (`applyBoard`, `loadImage`, `clearBoard`, `setSizing`) so it is undoable with Ctrl/Cmd+Z. Actions that replace
-  the board wholesale bump `redrawKey`, which makes `MyCanvas` repaint everything.
-- `src/context/ThemeContext.tsx` + `src/styling/themes.scss` — light/dark via `data-theme` on `<html>`.
-- `src/components/MyCanvas.tsx` — two stacked `<canvas>`: background (`canvasBackID`, grid) and front
-  (`canvasFrontID`, crosses). Mouse/touch handlers paint single cells directly on the canvas; full repaint only
-  on sizing/`redrawKey` change.
-- `src/components/DragDrop.tsx` — image upload → modal to choose grid size → `scaleImage` (box average on the raw
-  `ImageData`) → `compressImage` (posterise) → `pixelsToBoard` → `loadImage`.
-- `src/canvas-func/` — drawing helpers: `DrawCheckedGrid` (also resizes both canvases), `DrawX`, `Erase`,
-  `ImageScaling`.
+  the board wholesale bump `redrawKey`, which makes `MyCanvas` repaint everything. `fabric` (white/ecru/black) is a
+  view setting (`setFabric`), deliberately not in the undo snapshots.
+- `src/context/ThemeContext.tsx` + `src/styling/themes.scss` — light/dark via `data-theme` on `<html>`; the design
+  tokens are CSS variables there. `src/styling/antdTheme.ts` holds the same values for antd's `ConfigProvider`
+  (a deliberate duplicate: keep both in sync). `components/AntdTheme.tsx` applies it.
+- One responsive component tree. `hooks/useMedia.ts` (`useLayout()`: phone <768, tablet, desktop) drives
+  `components/layout/AppShell`, which also sets `html[data-layout]`; CSS keys off that attribute (antd popups render
+  outside `.app`). `--hit` / `--field` are the touch-aware sizes (44px on tablet/phone).
+- `src/components/layout/` — `AppShell`, `Sidebar` (desktop), `ToolRail` + legend panel + zoom (tablet), `Dock` +
+  "More" sheet (phone), `LegendColumn`. `src/components/controls/` — one component per setting (tool, colour, width,
+  canvas size, fabric, clear, undo, language, theme, help, legend, photo drop). `src/components/ui/` — shared
+  primitives (`SegmentedControl` over antd Segmented, `IconButton`, `Stepper`, `ChoiceButtons`, `Section`, …).
+  Side panels collapse (state in `AppShell`: per-panel `PanelHide` buttons, a header toggle for all, floating reopen
+  buttons on the stage; on tablet the right panel is the legend overlay). `ui/StableLabel` keeps a label as wide as its
+  longest translation so switching language doesn't shift header controls.
+- `src/components/MyCanvas.tsx` — two stacked `<canvas>`: background (`canvasBackID`, aida grid) and front
+  (`canvasFrontID`, crosses), plus rulers and a cursor marker (DOM updates, no state). Mouse/touch handlers paint
+  single cells directly on the canvas; full repaint only on sizing/`redrawKey`/fabric change. Touch coordinates are
+  scaled by `canvas.width / rect.width` so painting works when zoomed.
+- `src/components/import/` — `PhotoImportProvider` (`usePhotoImport()`, window-wide drop) and `ImportDialog`
+  (grid size, live preview) → `scaleImage` (box average on raw `ImageData`) → `compressImage` (posterise) →
+  `pixelsToBoard` → `loadImage`.
+- `src/canvas-func/` — drawing helpers: `DrawCheckedGrid` (also resizes both canvases), `DrawX` (`drawCross`),
+  `Erase`, `ImageScaling`.
+- `src/hooks/` — `useLegend` (colour counts derived from `board`, memoised), `useNumberFormat`, `useSponsorReminder`.
+- `src/sponsor/` — post-download sponsor reminder: pure logic in `reminder.ts` (localStorage key
+  `wyszywanko.sponsor`), `SponsorToast.tsx`. `src/colors/` — CIE Lab / CIEDE2000 and the (currently empty) floss
+  catalogue lookup; `threadLabel` returns undefined until a catalogue is registered.
+- `scripts/check-*.ts` — assert-based self-checks, run with `node scripts/check-sponsor.ts` etc.
 - `src/components/DebugPanel.tsx` — dev-only (`import.meta.env.DEV`) memory/board counter; not in the prod bundle.
-- `src/Exports.ts` — constants (`mmToPx`, `unit` = one cell = 5 mm in px, paper sizes A4–A6) and the `X` class
-  (one drawn cross) stored in `board`.
+- `src/Exports.ts` — constants (`mmToPx`, `unit` = one cell = 5 mm in px, paper sizes A4–A6, `fabrics`) and the `X`
+  class (one drawn cross) stored in `board`.
 - `src/i18n/` — translations; every user-facing string goes to both `en.json` and `pl.json`.
+- Icons come only from `lucide-react`; fonts are self-hosted via `@fontsource/*` (no network at runtime).
 
 ## Conventions / gotchas
 
