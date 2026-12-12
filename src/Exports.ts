@@ -1,4 +1,4 @@
-import { CanvasActionType, Color, XArgType } from "./func/types";
+import { CanvasActionType, Color, Fabric, XArgType } from "./func/types";
 
 export const mmToPx = 3.7795275591;
 
@@ -6,6 +6,13 @@ export const canvasBackID = 'canvas-background';
 export const canvasFrontID = 'canvas-drawable';
 
 export const unit =  5 * mmToPx;
+
+/** Fabric (aida) colours. The grid and the exported PNG use the same background. */
+export const fabrics: Record<Fabric, { bg: string; dark: boolean }> = {
+    white: { bg: '#ffffff', dark: false },
+    ecru: { bg: '#fbf9f3', dark: false },
+    black: { bg: '#23211f', dark: true },
+};
 
 export class X {
     state: { x: number; y: number; color: Color; lineWidth: number; type: CanvasActionType; };

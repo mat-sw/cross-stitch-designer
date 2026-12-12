@@ -1,5 +1,5 @@
-import { mmToPx } from "../Exports";
 import { Color } from "../func/types";
+import { shade } from "../func/colors";
 
 type DrawType = {
     color : Color,
@@ -10,20 +10,28 @@ type DrawType = {
     ctx : CanvasRenderingContext2D
 }
 
-export default function DrawX({color, lineWidth, x, y, unit, ctx} : DrawType) {    
-    const lineLength = 5 * mmToPx - 3;
-    x += 0.5 * unit;
-    y += 0.5 * unit;
-    
-    ctx.strokeStyle = color;
+/**
+ * A matte cross: two round-capped strokes, the bottom one (/) in a darker shade of the thread, the top one (\) in
+ * the thread colour. Centre cx,cy; `half` is the distance from the centre to the end of a stroke on each axis.
+ */
+export function drawCross(ctx: CanvasRenderingContext2D, color: string, cx: number, cy: number, half: number, lineWidth: number) {
+    ctx.lineCap = 'round';
     ctx.lineWidth = lineWidth;
-    
+
+    ctx.strokeStyle = shade(color);
     ctx.beginPath();
-    ctx.moveTo(x - lineLength / 2, y - lineLength / 2);
-    ctx.lineTo(x + lineLength / 2, y + lineLength / 2);
+    ctx.moveTo(cx - half, cy + half);
+    ctx.lineTo(cx + half, cy - half);
     ctx.stroke();
 
-    ctx.moveTo(x + lineLength / 2, y - lineLength / 2);
-    ctx.lineTo(x - lineLength / 2, y + lineLength / 2);
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(cx - half, cy - half);
+    ctx.lineTo(cx + half, cy + half);
     ctx.stroke();
+}
+
+export default function DrawX({color, lineWidth, x, y, unit, ctx} : DrawType) {
+    // 66 % of the cell: reads as thread on fabric, and even a 5 px stroke stays inside its cell
+    drawCross(ctx, color, x + 0.5 * unit, y + 0.5 * unit, unit * 0.33, lineWidth);
 }

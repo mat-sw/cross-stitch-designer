@@ -1,5 +1,5 @@
 // src/context/ThemeContext.tsx
-import React, { createContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useState, useEffect, useLayoutEffect, ReactNode } from 'react';
 
 export interface ThemeContextType {
     theme: 'light' | 'dark';
@@ -12,19 +12,34 @@ interface ThemeProviderProps {
     children: ReactNode;
 }
 
+const KEY = 'wyszywanko-theme';
+const query = window.matchMedia('(prefers-color-scheme: dark)');
+const readChoice = () => {
+    const saved = localStorage.getItem(KEY);
+    return saved === 'light' || saved === 'dark' ? saved : null;
+};
+
 export function ThemeProvider({ children }: ThemeProviderProps) {
-    const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-        const saved = localStorage.getItem('wyszywanko-theme');
-        return (saved as 'light' | 'dark') || 'light';
-    });
+    // `choice` is set only when the user presses the switch; until then the browser/OS setting decides, live
+    const [choice, setChoice] = useState<'light' | 'dark' | null>(readChoice);
+    const [system, setSystem] = useState<'light' | 'dark'>(query.matches ? 'dark' : 'light');
+    const theme = choice ?? system;
 
     useEffect(() => {
+        const onChange = (e: MediaQueryListEvent) => setSystem(e.matches ? 'dark' : 'light');
+        query.addEventListener('change', onChange);
+        return () => query.removeEventListener('change', onChange);
+    }, []);
+
+    // layout effect: set data-theme before the first paint, so dark users get no light flash
+    useLayoutEffect(() => {
         document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('wyszywanko-theme', theme);
     }, [theme]);
 
     const toggleTheme = () => {
-        setTheme(prev => prev === 'light' ? 'dark' : 'light');
+        const next = theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(KEY, next);
+        setChoice(next);
     };
 
     return (

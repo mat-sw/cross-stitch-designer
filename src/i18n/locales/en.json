@@ -1,103 +1,176 @@
 {
+  "app": {
+    "name": "Cross-stitch designer"
+  },
   "header": {
-    "boxes": "Boxes",
-    "cm": "CM",
-    "apply": "Apply",
-    "size": "Size",
-    "orientation": "Orientation",
-    "height": "Height",
-    "width": "Width",
-    "selectColor": "Select color",
-    "lineWidth": "Line width",
-    "erase": "Erase",
-    "fill": "Fill",
-    "mobileAction": "Mobile action",
-    "move": "Move",
-    "draw": "Draw",
-    "download": "Download",
-    "gridSizing": "Grid Sizing Mode",
-    "drawingMode": "Drawing Mode",
+    "undo": "Undo",
+    "download": "Download pattern",
+    "downloadTip": "PNG image with the grid, ready to print",
     "language": "Language",
-    "clearCanvas": "Clear Canvas",
-    "clearCanvasTitle": "Clear Canvas",
-    "confirmClearCanvas": "Are you sure you want to clear the entire canvas? You can bring it back with Ctrl+Z / ⌘+Z.",
-    "canvasCleared": "Canvas cleared!",
-    "yes": "Yes",
-    "no": "No",
-    "help": "Help"
+    "darkMode": "Dark mode",
+    "help": "Help",
+    "closeHelp": "Close help"
+  },
+  "tool": {
+    "label": "Tool",
+    "draw": "Draw",
+    "erase": "Erase",
+    "move": "Move"
+  },
+  "thread": {
+    "colorLabel": "Thread colour",
+    "colorShort": "Colour",
+    "colorPick": "Pick a thread colour",
+    "widthLabel": "Thread width",
+    "widthShort": "Width",
+    "widthValue": "{{value}} px"
+  },
+  "canvas": {
+    "label": "Canvas",
+    "mode": "Canvas size",
+    "paper": "Paper size",
+    "custom": "Custom",
+    "format": "Format",
+    "orientation": "Orientation",
+    "portrait": "Portrait",
+    "landscape": "Landscape",
+    "width": "Width",
+    "height": "Height",
+    "widthBoxes": "Width in boxes",
+    "heightBoxes": "Height in boxes",
+    "decreaseWidth": "Decrease width",
+    "increaseWidth": "Increase width",
+    "decreaseHeight": "Decrease height",
+    "increaseHeight": "Increase height",
+    "boxesHint": "In boxes of 5 × 5 crosses, up to 50 per side",
+    "clearsHint": "Changing the size clears the canvas. Undo it with {{shortcut}}",
+    "clearsHintTouch": "Changing the size clears the canvas. Undo it with the Undo button"
+  },
+  "fabric": {
+    "label": "Fabric",
+    "white": "White",
+    "ecru": "Ecru",
+    "black": "Black",
+    "hint": "The aida you will stitch on. The downloaded pattern gets the same background"
+  },
+  "photo": {
+    "label": "Pattern from a photo",
+    "short": "Photo",
+    "drop": "Drop a photo or choose a file",
+    "formats": "JPG, PNG, WebP, BMP · stays in your browser"
+  },
+  "clear": {
+    "label": "Clear canvas",
+    "short": "Clear",
+    "title": "Clear the canvas?",
+    "confirm": "All crosses will disappear. Undo it with {{shortcut}}",
+    "confirmTouch": "All crosses will disappear. Undo it with the Undo button",
+    "yes": "Clear",
+    "no": "Cancel",
+    "done": "Canvas cleared"
+  },
+  "readout": {
+    "custom": "Custom size",
+    "crosses": "{{w}} × {{h}} crosses",
+    "crossesShort": "{{w}} × {{h}}",
+    "cm": "{{w}} × {{h}} cm",
+    "perCross": "5 mm / cross"
+  },
+  "legend": {
+    "title": "Colours in the pattern",
+    "button": "Legend",
+    "colors_one": "{{count}} colour",
+    "colors_other": "{{count}} colours",
+    "total": "Total",
+    "stitches_one": "{{count}} cross",
+    "stitches_other": "{{count}} crosses",
+    "hint": "Click a colour to stitch with it. Numbers are stitch counts, not skeins",
+    "hintTouch": "Tap a colour to stitch with it. Numbers are stitch counts, not skeins",
+    "nearestNote": "Names are the nearest threads in the catalogue by screen colour: an approximation, not an exact match. This app is not affiliated with any of the brands.",
+    "empty": "Draw something or import a photo, and the colours will show up here",
+    "pick": "Stitch with {{color}}"
+  },
+  "footer": {
+    "author": "Mateusz Świercz",
+    "code": "Code on GitHub",
+    "codeShort": "GitHub",
+    "sponsor": "Sponsor"
+  },
+  "stage": {
+    "zoom": "Zoom",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in"
+  },
+  "more": {
+    "button": "More",
+    "aria": "More options",
+    "title": "More options",
+    "close": "Close"
   },
   "help": {
-    "title": "How to Use Tools",
-    "gridSizing": {
-      "title": "Grid Sizing Mode",
-      "description": "Choose a predefined paper size (A4, A5, A6) in CM mode, or set custom width/height in boxes. Changing the size clears the canvas; Ctrl+Z / ⌘+Z restores the previous pattern."
-    },
-    "drawingMode": {
-      "title": "Drawing Mode",
-      "description": "Toggle between Brush mode (purple) and Eraser mode (brown). When in Brush mode, you draw with the selected color. In Eraser mode, you remove what you've drawn."
-    },
-    "clearCanvas": {
-      "title": "Clear Canvas",
-      "description": "Empties the whole canvas after confirmation. Changed your mind? Press Ctrl+Z / ⌘+Z."
-    },
-    "colorPicker": {
-      "title": "Color Picker",
-      "description": "Click on the color input field to open the color picker and choose your brush color. The current color is shown in the preview."
-    },
-    "lineWidth": {
-      "title": "Line Width",
-      "description": "Adjust the thickness of your brush strokes using the slider. Range from 0.5 to 5 pixels. Wider lines are more visible from a distance."
-    },
-    "download": {
-      "title": "Download",
-      "description": "Export your completed canvas drawing as a PNG image file. Downloads to your default downloads folder."
-    },
-    "theme": {
-      "title": "Theme Toggle",
-      "description": "Switch between Light and Dark mode. The toggle in the top row changes the entire interface theme for comfortable viewing in different lighting conditions."
-    },
-    "language": {
-      "title": "Language Selection",
-      "description": "Choose between English (🇬🇧) and Polish (🇵🇱). The entire interface and all help text will update instantly."
-    },
-    "dragDrop": {
-      "title": "Image Upload",
-      "description": "Drag and drop an image file onto the canvas or use the upload button to import an image. The image will be processed and mapped to your grid for tracing."
-    },
-    "shortcuts": {
-      "title": "Keyboard Shortcuts & Controls",
-      "description": "Quick ways to control the application:",
-      "undo": "Undo the last action (also image upload, clearing and size change)"
-    }
+    "title": "How it works",
+    "drawing": "Drawing",
+    "drawingText": "Click or drag across the squares. The eraser removes crosses the same way",
+    "color": "Colour and width",
+    "colorText": "Pick the colour on the left or by clicking the legend. Width applies to new crosses",
+    "canvas": "Canvas",
+    "canvasText": "A4, A5 or A6, or a custom size in boxes of 5 × 5. One cross is 5 mm",
+    "photo": "Pattern from a photo",
+    "photoText": "A photo is turned into crosses at the size you choose. It never leaves your browser",
+    "download": "Download pattern",
+    "downloadText": "Saves the canvas with its grid as an image, ready to print",
+    "or": "or",
+    "undoText": "undoes the last step, including import, clearing and resizing"
   },
   "dragDrop": {
-    "dragHere": "Drag and drop your image here or",
-    "clickUpload": "Click to upload",
-    "incorrectFormat": "Incorrect file format. Only image files are accepted.",
-    "uploadSuccess": "Image uploaded and processed successfully",
-    "loadFailed": "The provided file couldn't be loaded as an Image media",
-    "imageModal": {
-      "title": "Image Size Configuration",
-      "originalSize": "Original Image Size",
-      "selectGridSize": "Select Target Grid Size (boxes/squares)",
-      "recommendedLabel": "Recommended size",
-      "recommendedBoxes": "boxes (auto-calculated)",
-      "widthLabel": "Width (boxes)",
-      "heightLabel": "Height (boxes)",
-      "processButton": "Process Image",
-      "cancelButton": "Cancel",
-      "tip": "Tip: Choose dimensions that match your current canvas settings for best results. Larger grids = simpler patterns, smaller grids = more details."
+    "incorrectFormat": "Unsupported file. Choose an image: JPG, PNG, WebP or BMP.",
+    "uploadSuccess": "Your photo pattern is ready",
+    "loadFailed": "This file could not be loaded as an image"
+  },
+  "import": {
+    "title": "Pattern from a photo",
+    "close": "Close",
+    "photo": "Photo",
+    "preview": "Pattern preview",
+    "size": "Size in boxes",
+    "width": "Width",
+    "height": "Height",
+    "keepRatio": "Keep proportions",
+    "recommended": "Recommended: {{w}} × {{h}}",
+    "crosses": "Crosses",
+    "embroidery": "Embroidery",
+    "colors": "Colours",
+    "tip": "A smaller grid gives a simpler pattern, a larger one gives more detail. The photo never leaves your browser",
+    "replaces": "The pattern replaces the current canvas. Undo it with {{shortcut}}",
+    "replacesTouch": "The pattern replaces the current canvas. Undo it with the Undo button",
+    "cancel": "Cancel",
+    "create": "Create pattern",
+    "pixels": "{{w}} × {{h}} px"
+  },
+  "sponsor": {
+    "label": "Support the author",
+    "button": "Sponsor",
+    "optOut": "Don't show again",
+    "close": "Close",
+    "texts": [
+      "Enjoyed designing? A coffee at the desk fuels the next feature",
+      "Pattern done, like reaching the summit. And tea tastes best up there",
+      "Stitch by stitch you get a pattern. Coin by coin I get a new feature",
+      "Needle threaded, pattern downloaded. Maybe a little support for the trail?",
+      "Like the app? Lunch at the mountain hut for the author, and it gets even better",
+      "This pattern was free and it should stay that way. You can help"
+    ]
+  },
+  "panels": {
+    "hideAll": "Hide side panels",
+    "showAll": "Show side panels",
+    "hide": {
+      "left": "Hide tools panel",
+      "right": "Hide legend panel"
+    },
+    "show": {
+      "left": "Show tools panel",
+      "right": "Show legend panel"
     }
-  },
-  "sizes": {
-    "a4": "A4",
-    "a5": "A5",
-    "a6": "A6",
-    "portrait": "Portrait",
-    "landscape": "Landscape"
-  },
-  "theme": {
-    "light": "☀️ Light Mode",
-    "dark": "🌙 Dark Mode"
   }
 }

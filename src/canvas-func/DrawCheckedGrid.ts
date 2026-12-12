@@ -1,5 +1,5 @@
-import { canvasBackID, canvasFrontID, mmToPx, pageSizes } from "../Exports";
-import { OrientationValues, SizeValues, UnitsValues } from "../func/types";
+import { canvasBackID, canvasFrontID, fabrics, mmToPx, pageSizes } from "../Exports";
+import { Fabric, OrientationValues, SizeValues, UnitsValues } from "../func/types";
 
 type GridType = {
     units? : UnitsValues,
@@ -9,10 +9,11 @@ type GridType = {
     width? : number,
     height? : number,
     step : number,
+    fabric? : Fabric,
     ctx? : CanvasRenderingContext2D
 }
 
-export default function DrawGrid({units, sizingType, orientation, size, width, height, step, ctx: providedCtx} : GridType) {
+export default function DrawGrid({units, sizingType, orientation, size, width, height, step, fabric = 'ecru', ctx: providedCtx} : GridType) {
 
     const canvasB = document.getElementById(canvasBackID) as HTMLCanvasElement;
     const canvasF = document.getElementById(canvasFrontID) as HTMLCanvasElement;
@@ -55,28 +56,31 @@ export default function DrawGrid({units, sizingType, orientation, size, width, h
         return;
     }
     
-    // Wyczyść canvas przed rysowaniem
-    ctx.clearRect(0, 0, canvasB.width, canvasB.height);
-    ctx.beginPath();
-    ctx.fillStyle = 'white';
+    // Aida: fabric colour, a hairline grid (heavier every 5th line, one box) and a hole at each crossing.
+    const { bg, dark } = fabrics[fabric];
+    const ink = dark ? '255,255,255' : '96,78,52';
+    ctx.fillStyle = bg;
     ctx.fillRect(0, 0, canvasB.width, canvasB.height);
-    ctx.stroke();
-    ctx.strokeStyle = 'gray';
 
-    for (let x = step, i = 1; x < canvasB.width; x += step, i++) {
-        if (i % 5 === 0) ctx.lineWidth = 1;
-        else ctx.lineWidth = .3;
+    // +.5 keeps 1 px lines crisp; cell centres (where crosses go) are unaffected
+    const xs: number[] = [];
+    const ys: number[] = [];
+    for (let x = step; x < canvasB.width; x += step) xs.push(Math.round(x) + .5);
+    for (let y = step; y < canvasB.height; y += step) ys.push(Math.round(y) + .5);
+
+    const strokeLines = (major: boolean, style: string) => {
         ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvasB.height);
+        xs.forEach((x, i) => { if ((i + 1) % 5 === 0 === major) { ctx.moveTo(x, 0); ctx.lineTo(x, canvasB.height); } });
+        ys.forEach((y, i) => { if ((i + 1) % 5 === 0 === major) { ctx.moveTo(0, y); ctx.lineTo(canvasB.width, y); } });
+        ctx.strokeStyle = style;
+        ctx.lineWidth = 1;
         ctx.stroke();
-    }
-    for (let y = step, i = 1; y < canvasB.height; y += step, i++) {
-        if (i % 5 === 0) ctx.lineWidth = 1;
-        else ctx.lineWidth = .3;
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvasB.width, y);
-        ctx.stroke();
-    }
+    };
+    strokeLines(false, `rgba(${ink},${dark ? .07 : .10})`);
+    strokeLines(true, `rgba(${ink},${dark ? .20 : .30})`);
+
+    ctx.fillStyle = `rgba(${ink},${dark ? .16 : .28})`;
+    ctx.beginPath();
+    [0, ...xs].forEach(x => [0, ...ys].forEach(y => { ctx.moveTo(x + 1.1, y); ctx.arc(x, y, 1.1, 0, Math.PI * 2); }));
+    ctx.fill();
 }

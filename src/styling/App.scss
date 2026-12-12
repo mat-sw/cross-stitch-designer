@@ -1,38 +1,343 @@
-$grey-border: #8f8f8f;
+// Page structure. One tree; html[data-layout] (set by AppShell) switches desktop / tablet / phone.
 
-body {
+:root {
+  --hit: 32px; // icon buttons, header buttons
+  --field: 36px; // steppers, format buttons
+  --r-ctl: 8px;
+}
+:root[data-layout='tablet'],
+:root[data-layout='phone'] {
+  --hit: 44px;
+  --field: 44px;
+  --r-ctl: 10px;
+}
+
+.app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  color: var(--text);
+}
+
+// ---- header -------------------------------------------------------------------------------------
+.header {
+  flex: none;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--hairline);
+  transition: background-color 220ms var(--ease);
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  &__name {
     margin: 0;
-    place-items: center;
-    width: 100%;
-    height: 100%;
-    font-size: medium;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  &__divider {
+    width: 1px;
+    height: 20px;
+    background: var(--line);
+  }
+}
+:root[data-layout='tablet'] .header {
+  height: 64px;
+  padding: 0 16px 0 24px;
+  &__divider {
+    height: 24px;
+  }
+}
+:root[data-layout='phone'] .header {
+  height: 52px;
+  gap: 4px;
+  padding: 0 8px 0 16px;
+  &__brand {
+    gap: 6px;
+  }
 }
 
-.section {
-    padding: 1em;
-    margin: 1.5em;
-    box-shadow: 0 0 6px rgba($grey-border, 16%);
+// ---- body ---------------------------------------------------------------------------------------
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
 }
 
-.main-content {
+.side {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px;
+  background: var(--panel);
+  overflow-y: auto;
+  transition: background-color 220ms var(--ease);
+
+  &--left {
+    width: 288px;
+    border-right: 1px solid var(--hairline);
+  }
+  &--right {
+    width: 272px;
+    border-left: 1px solid var(--hairline);
+    overflow: hidden; // the legend list scrolls instead, so the footer stays put
+  }
+  &__bottom {
+    margin-top: auto;
+  }
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
+  &__bar {
+    flex: none;
     display: flex;
-    flex-direction: row;
-    justify-content: center;
-}
-
-.footer {
-    margin: 1em 0;
-    display: flex;
-    justify-content: center;
-}
-
-.header-wrapper {
+    align-items: center;
+    gap: 12px;
+  }
+  &__scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+  &__inner {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    max-width: 90vw;
-    // width: fit-content;
-    flex-wrap: nowrap;
-    margin: auto;
-    justify-content: center;
+    gap: 16px;
+    transition: padding-right 260ms var(--ease);
+  }
+}
+
+// ---- tablet -------------------------------------------------------------------------------------
+:root[data-layout='tablet'] {
+  .stage__bar {
+    height: 52px;
+    padding: 0 16px 0 20px;
+    .readout {
+      flex: 1;
+    }
+  }
+  .stage__scroll {
+    border-top: 1px solid var(--hairline);
+    &.has-panel .stage__inner {
+      padding-right: 24px + 296px; // panel 280 + 16 gap: the canvas shifts instead of sitting under it
+    }
+  }
+}
+
+.rail-col {
+  flex: none;
+  width: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--panel);
+  border-right: 1px solid var(--hairline);
+  overflow-y: auto;
+
+  &__rule {
+    width: 48px;
+    height: 1px;
+    margin: 0;
+    border: 0;
+    background: var(--hairline);
+  }
+}
+
+.zoomctl {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+
+  &__value {
+    width: 56px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text2);
+  }
+}
+
+.legendpanel {
+  position: absolute;
+  top: 68px; // under the 52 px bar + 16
+  right: 16px;
+  bottom: 16px;
+  width: 280px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  overflow: hidden;
+  background: var(--panel);
+  border-radius: 16px;
+  box-shadow: var(--shadow-pop);
+  transform: translateX(calc(100% + 24px));
+  transition: transform 260ms var(--ease), visibility 0s linear 260ms;
+  visibility: hidden;
+
+  &.is-open {
+    transform: none;
+    visibility: visible;
+    transition: transform 260ms var(--ease), visibility 0s;
+  }
+}
+
+// ---- phone --------------------------------------------------------------------------------------
+:root[data-layout='phone'] {
+  .stage__bar {
+    height: 36px;
+    padding: 0 16px;
+    justify-content: space-between;
+    .readout {
+      flex: 1;
+    }
+  }
+  .stage__scroll {
+    border-top: 1px solid var(--hairline);
+  }
+  .stage__inner {
+    margin: 0;
+    padding: 8px 12px 16px;
+  }
+}
+
+.dock {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px 28px;
+  background: var(--panel);
+  border-top: 1px solid var(--hairline);
+
+  &__row {
+    display: flex;
+    gap: 8px;
+  }
+}
+
+.sheet {
+  .ant-drawer-content-wrapper {
+    border-radius: 16px 16px 0 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-pop);
+  }
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  &__prefs {
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .legend__list {
+    max-height: 240px;
+  }
+}
+
+.muted {
+  color: var(--muted);
+}
+
+// ---- collapsible side panels --------------------------------------------------------------------
+.side__head {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  margin: -12px -10px -20px; // a slim row: button in the panel corner, content stays close to the top
+}
+.side--left .side__head {
+  justify-content: flex-start;
+}
+.legendpanel .side__head {
+  margin: -8px -8px 0;
+}
+.rail-col > .iconbtn {
+  align-self: center;
+  flex: none;
+}
+.stage__reopen {
+  position: absolute;
+  top: 8px;
+  z-index: 6;
+  &--left {
+    left: 8px;
+  }
+  &--right {
+    right: 8px;
+  }
+}
+.stage.has-reopen .stage__bar {
+  padding-left: 60px; // room for the floating "show tools" button
+}
+:root[data-layout='tablet'] .stage__reopen--left {
+  top: 4px; // centred in the 52 px bar
+}
+
+// ---- panel collapse animation: the wrapper animates its width, the panel inside keeps its own ------
+.collapse {
+  flex: none;
+  display: flex;
+  width: var(--w);
+  overflow: hidden;
+  transition: width 320ms var(--ease), visibility 0s;
+  &--left {
+    justify-content: flex-end; // pinned to its inner edge, so it slides out to the left
+  }
+  &.is-hidden {
+    width: 0;
+    visibility: hidden;
+    transition: width 320ms var(--ease), visibility 0s linear 320ms;
+  }
+  > * {
+    flex: none;
+  }
+}
+.stage__bar {
+  transition: padding-left 320ms var(--ease);
+}
+.stage__reopen {
+  animation: reopen-in 200ms var(--ease) 140ms both;
+}
+@keyframes reopen-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
 }

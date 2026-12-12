@@ -10,6 +10,8 @@ export type OrientationValues = 'landscape' | 'portrait'
 
 export type SizeValues = 'a4' | 'a5' | 'a6'
 
+export type Fabric = 'white' | 'ecru' | 'black'
+
 export type CanvasActionType = 'draw' | 'erase'
 
 export interface MyDragEvent extends MouseEvent {

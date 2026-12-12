@@ -1,46 +1,56 @@
 import { Slide, ToastContainer } from 'react-toastify';
 
-import './styling/App.scss';
+import '@fontsource/instrument-sans/latin-400.css';
+import '@fontsource/instrument-sans/latin-ext-400.css';
+import '@fontsource/instrument-sans/latin-500.css';
+import '@fontsource/instrument-sans/latin-ext-500.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-ext-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-ext-500.css';
 import 'react-toastify/dist/ReactToastify.css';
 import './styling/themes.scss';
-import Header from './components/Header';
-import MyCanvas from './components/MyCanvas';
-import Footer from './components/Footer';
-import DragDropFile from './components/DragDrop';
+import './styling/app.scss';
+import './styling/controls.scss';
+import './styling/import.scss';
+import './styling/toast.scss';
+import AppShell from './components/layout/AppShell';
+import AntdTheme from './components/AntdTheme';
+import { PhotoImportProvider } from './components/import/PhotoImport';
 import { DebugPanel } from './components/DebugPanel';
 import { CanvasProvider } from './context/CanvasContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { useLayout } from './hooks/useMedia';
+
+function Toasts() {
+    const { layout } = useLayout();
+    return (
+        <ToastContainer
+            position="bottom-right"
+            autoClose={5000}
+            hideProgressBar
+            newestOnTop
+            closeOnClick
+            pauseOnFocusLoss={false}
+            pauseOnHover
+            transition={Slide}
+            className={`toasts toasts--${layout}`}
+        />
+    );
+}
 
 function App() {
     return (
         <ThemeProvider>
-            <CanvasProvider>
-                <div className="App">
-                    <ToastContainer 
-                        position="top-right"
-                        autoClose={5000}
-                        hideProgressBar={false}
-                        newestOnTop={false}
-                        closeOnClick
-                        rtl={false}
-                        pauseOnFocusLoss={false}
-                        draggable
-                        pauseOnHover
-                        theme="colored"
-                        transition={Slide}
-                    />
-                    <section className='header-wrapper'>
-                        <Header />
-                        <DragDropFile />
-
-                    </section>
-                    <div className='main-content'>
-                        <MyCanvas />
-                    </div>
-                    <Footer />
-                    {import.meta.env.DEV && <DebugPanel />}
-                </div>
-            </CanvasProvider>
+            <AntdTheme>
+                <CanvasProvider>
+                    <PhotoImportProvider>
+                        <AppShell />
+                        <Toasts />
+                        {import.meta.env.DEV && <DebugPanel />}
+                    </PhotoImportProvider>
+                </CanvasProvider>
+            </AntdTheme>
         </ThemeProvider>
     )
 }

@@ -1,6 +1,6 @@
 // src/context/CanvasContext.tsx
 import React, { createContext, useState, ReactNode } from 'react';
-import { Color, OrientationValues, SizeValues } from '../func/types';
+import { Color, Fabric, OrientationValues, SizeValues } from '../func/types';
 import { X } from '../Exports';
 
 type Sizing = {
@@ -19,6 +19,8 @@ export interface CanvasState extends Sizing {
     lineWidth: number;
     draw: boolean;
     mobileAction: boolean;
+    /** Aida colour: a view setting, not part of undo history. */
+    fabric: Fabric;
     board: X[];
     history: Snapshot[];
     /** Bumped whenever the board is replaced wholesale, so MyCanvas repaints everything. */
@@ -30,6 +32,7 @@ export interface CanvasActions {
     setLineWidth: (width: number) => void;
     setDraw: (draw: boolean) => void;
     setMobileAction: (mobileAction: boolean) => void;
+    setFabric: (fabric: Fabric) => void;
     /** Changes the grid and clears the board (undoable). */
     setSizing: (patch: Partial<Sizing>) => void;
     /** Single-cell edit; the caller paints the canvas itself (undoable). */
@@ -57,6 +60,7 @@ const initialState: CanvasState = {
     draw: true,
     preSizes: true,
     mobileAction: true,
+    fabric: 'ecru',
     board: [],
     history: [],
     redrawKey: 0,
@@ -78,14 +82,19 @@ export function CanvasProvider({ children }: { children: ReactNode }) {
         setLineWidth: (lineWidth) => setState(prev => ({ ...prev, lineWidth })),
         setDraw: (draw) => setState(prev => ({ ...prev, draw })),
         setMobileAction: (mobileAction) => setState(prev => ({ ...prev, mobileAction })),
-        setSizing: (patch) => setState(prev => ({
-            ...prev,
-            ...patch,
-            board: [],
-            // an empty board has nothing worth restoring
-            history: prev.board.length ? pushHistory(prev) : prev.history,
-            redrawKey: prev.redrawKey + 1,
-        })),
+        setFabric: (fabric) => setState(prev => ({ ...prev, fabric })),
+        setSizing: (patch) => setState(prev => {
+            // picking what is already selected changes nothing, so it must not wipe the board or add an undo step
+            if ((Object.keys(patch) as (keyof Sizing)[]).every(k => prev[k] === patch[k])) return prev;
+            return {
+                ...prev,
+                ...patch,
+                board: [],
+                // always a step, even for an empty board: the grid size itself is what undo restores
+                history: pushHistory(prev),
+                redrawKey: prev.redrawKey + 1,
+            };
+        }),
         applyBoard: (update) => setState(prev => ({
             ...prev,
             board: update(prev.board),

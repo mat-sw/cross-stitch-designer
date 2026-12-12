@@ -2,15 +2,22 @@ import { useEffect, useRef } from "react";
 import DrawX from "../canvas-func/DrawX";
 import DrawGrid from "../canvas-func/DrawCheckedGrid";
 import Erase from "../canvas-func/Erase";
-import { canvasBackID, canvasFrontID, unit, X } from "../Exports";
+import { canvasBackID, canvasFrontID, mmToPx, unit, X } from "../Exports";
+import { gridSize } from "../func/gridSize";
 
-import '../styling/Canvas.scss';
+import '../styling/canvas.scss';
 import { useCanvas } from "../context/CanvasContext";
 
-export default function MyCanvas() {
+// Space the rulers take: numbers every 10 crosses along the left and the top, like a printed chart
+const RULER_LEFT = 24;
+const RULER_TOP = 20;
+
+export default function MyCanvas({ zoom = 1 }: { zoom?: number }) {
     const canvasFront = useRef<HTMLCanvasElement>(null);
+    const markerRef = useRef<HTMLDivElement>(null);
+    const tagRef = useRef<HTMLSpanElement>(null);
     const { state, actions } = useCanvas();
-    const { mobileAction, size, color, lineWidth, orientation, preSizes: sizingType, boxesHeight: height, boxesWidth: width, board, draw, redrawKey } = state;
+    const { mobileAction, size, color, lineWidth, orientation, preSizes: sizingType, boxesHeight: height, boxesWidth: width, board, draw, redrawKey, fabric } = state;
     const { applyBoard, undo } = actions;
 
     // Event handlers read the latest board without being re-bound on every change
@@ -22,13 +29,13 @@ export default function MyCanvas() {
     // Full repaint: grid changed, or board replaced wholesale (undo, image import, clear).
     // DrawGrid resizes both canvases, which also wipes the front one.
     useEffect(() => {
-        DrawGrid({units: "mm", sizingType, orientation, size, width, height, step: unit});
+        DrawGrid({units: "mm", sizingType, orientation, size, width, height, step: unit, fabric});
         const ctx = canvasFront.current?.getContext('2d');
         if (!ctx) return;
         boardRef.current.forEach(obj => {
             DrawX({color: obj.state.color, lineWidth: obj.state.lineWidth, x: obj.state.x, y: obj.state.y, unit, ctx});
         });
-    }, [orientation, size, width, height, sizingType, redrawKey]);
+    }, [orientation, size, width, height, sizingType, redrawKey, fabric]);
 
     useEffect(() => {
         const handleUndo = (event: KeyboardEvent) => {
@@ -81,7 +88,9 @@ export default function MyCanvas() {
             if (!mobileAction) return;
             event.preventDefault();
             const rect = canvas.getBoundingClientRect();
-            paintCell(Math.floor((event.touches[0].clientX - rect.left) / unit), Math.floor((event.touches[0].clientY - rect.top) / unit));
+            // rect is in screen px; canvas.width is in canvas px. They differ when the canvas is zoomed (tablet).
+            const k = canvas.width / rect.width;
+            paintCell(Math.floor((event.touches[0].clientX - rect.left) * k / unit), Math.floor((event.touches[0].clientY - rect.top) * k / unit));
         };
 
         canvas.addEventListener('mousedown', handleMouseDown);
@@ -96,10 +105,51 @@ export default function MyCanvas() {
         };
     }, [draw, color, lineWidth, mobileAction, applyBoard]);
 
+    // Cursor marker with the hovered cell's coordinates. Moved straight on the DOM: no re-render per mouse move.
+    useEffect(() => {
+        const canvas = canvasFront.current;
+        const marker = markerRef.current;
+        const tag = tagRef.current;
+        if (!canvas || !marker || !tag || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        const move = (event: MouseEvent) => {
+            const cx = Math.floor(event.offsetX / unit);
+            const cy = Math.floor(event.offsetY / unit);
+            marker.hidden = cx * unit >= canvas.width || cy * unit >= canvas.height;
+            marker.style.transform = `translate(${cx * unit}px, ${cy * unit}px)`;
+            tag.textContent = `x ${cx + 1} · y ${cy + 1}`;
+        };
+        const leave = () => { marker.hidden = true; };
+        canvas.addEventListener('mousemove', move);
+        canvas.addEventListener('mouseleave', leave);
+        return () => {
+            canvas.removeEventListener('mousemove', move);
+            canvas.removeEventListener('mouseleave', leave);
+        };
+    }, []);
+
+    const { cols, rows, widthMm, heightMm } = gridSize(state);
+    const frameW = RULER_LEFT + widthMm * mmToPx;
+    const frameH = RULER_TOP + heightMm * mmToPx;
+    const marks = (count: number) => Array.from({ length: Math.floor(count / 10) }, (_, i) => (i + 1) * 10);
+
     return (
-        <div className="section" id="canvas-section">
-            <canvas id={canvasBackID}></canvas>
-            <canvas id={canvasFrontID} ref={canvasFront}></canvas>
+        <div className="zoom-box" style={{ width: frameW * zoom, height: frameH * zoom }}>
+            <div className={`frame frame--${fabric}`} id="canvas-section"
+                style={{ width: frameW, height: frameH, transform: zoom === 1 ? undefined : `scale(${zoom})` }}>
+                {marks(cols).map(n => (
+                    <span key={`c${n}`} className="ruler ruler--col" aria-hidden="true" style={{ left: RULER_LEFT + n * unit - 12 }}>{n}</span>
+                ))}
+                {marks(rows).map(n => (
+                    <span key={`r${n}`} className="ruler ruler--row" aria-hidden="true" style={{ top: RULER_TOP + n * unit - 8 }}>{n}</span>
+                ))}
+                <div className="fabric">
+                    <canvas id={canvasBackID}></canvas>
+                    <canvas id={canvasFrontID} ref={canvasFront}></canvas>
+                    <div className="marker" ref={markerRef} hidden style={{ width: unit, height: unit }}>
+                        <span className="marker__tag" ref={tagRef}></span>
+                    </div>
+                </div>
+            </div>
         </div>
     )
 }

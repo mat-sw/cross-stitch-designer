@@ -1,16 +1,80 @@
-#canvas-section {
-    overflow: auto;
-    position: relative;
-    display: flex;
-    max-height: 90vh;
-    max-width: 90vw;
-    #canvas-background {
-        outline: 1px solid black;
-        position: static;
-        z-index: 0;
-    }
-    #canvas-drawable {
-        position: absolute;
-        z-index: 1;
-    }
+// The canvas is the one rich element: crosses on aida. Everything around it stays quiet.
+
+.zoom-box {
+  flex: none;
+}
+
+.frame {
+  position: relative;
+  padding: 20px 0 0 24px; // = RULER_TOP / RULER_LEFT in MyCanvas.tsx
+  transform-origin: 0 0;
+  // cursor marker and its tag follow the fabric, not the theme
+  --cur: #1c1a17;
+  --curfg: #f6f5f3;
+  &--black {
+    --cur: #ece8e3;
+    --curfg: #1c1a17;
+  }
+}
+
+.ruler {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--muted);
+  pointer-events: none;
+  user-select: none;
+  &--col {
+    top: 0;
+    width: 24px;
+    text-align: center;
+  }
+  &--row {
+    left: 0;
+    width: 20px;
+    text-align: right;
+  }
+}
+
+.fabric {
+  position: relative;
+  border-radius: 2px;
+  box-shadow: var(--shadow-canvas);
+  line-height: 0;
+  canvas {
+    display: block;
+  }
+  #canvas-background {
+    position: static;
+  }
+  #canvas-drawable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    touch-action: auto; // Przesuń: the browser pans; drawing prevents default itself
+  }
+}
+
+.marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  border: 1.5px solid var(--cur);
+  border-radius: 2px;
+  pointer-events: none;
+  &__tag {
+    position: absolute;
+    left: 19px;
+    top: -19px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--cur);
+    color: var(--curfg);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
 }

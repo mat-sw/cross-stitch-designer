@@ -1,0 +1,120 @@
+// react-toastify, restyled with the tokens: panel, hairline, radius 14, quiet icons.
+
+.Toastify {
+  --toastify-color-light: var(--panel);
+  --toastify-text-color-light: var(--text);
+  --toastify-font-family: var(--font-ui);
+  --toastify-toast-width: 360px;
+  --toastify-toast-min-height: 0;
+  --toastify-icon-color-success: var(--text2);
+  --toastify-icon-color-info: var(--text2);
+  --toastify-icon-color-warning: var(--text2);
+  --toastify-icon-color-error: var(--danger);
+  --toastify-color-progress-light: var(--text2);
+  --toastify-z-index: 1100;
+}
+
+.Toastify__toast {
+  border-radius: 14px;
+  box-shadow: var(--shadow-pop);
+  font-size: 13px;
+  line-height: 18px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  &-body {
+    padding: 0;
+  }
+  &-icon {
+    width: 18px;
+  }
+  &-theme--light {
+    background: var(--panel);
+    color: var(--text);
+  }
+  .Toastify__close-button {
+    color: var(--muted);
+  }
+}
+
+// phone: sit above the bottom dock (about 137 px high)
+.toasts--phone.Toastify__toast-container {
+  bottom: calc(137px + 12px + env(safe-area-inset-bottom, 0px));
+  left: 12px;
+  right: 12px;
+  width: auto;
+  padding: 0;
+  margin: 0;
+}
+
+.sponsor-toast.Toastify__toast {
+  padding: 14px;
+}
+
+.sponsor {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  &__icon {
+    flex: none;
+    margin-top: 2px;
+    color: var(--muted);
+  }
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+  &__text {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--text);
+  }
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    .ant-btn {
+      height: var(--hit, 32px);
+      padding: 0 14px;
+    }
+  }
+  &__optout {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    &:hover {
+      color: var(--text);
+    }
+  }
+  &__close {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    margin: -4px -6px 0 0;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    &:hover {
+      background: var(--raised);
+    }
+  }
+}
+:root[data-layout='tablet'] .sponsor__close,
+:root[data-layout='phone'] .sponsor__close {
+  width: 44px;
+  height: 44px;
+  margin: -12px -12px 0 0;
+}

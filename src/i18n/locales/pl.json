@@ -1,103 +1,180 @@
 {
+  "app": {
+    "name": "Projektant wyszywania"
+  },
   "header": {
-    "boxes": "Kwadraty",
-    "cm": "CM",
-    "apply": "Zastosuj",
-    "size": "Rozmiar",
-    "orientation": "Orientacja",
-    "height": "Wysokość",
-    "width": "Szerokość",
-    "selectColor": "Wybierz kolor",
-    "lineWidth": "Szerokość linii",
-    "erase": "Gumka",
-    "fill": "Pędzel",
-    "mobileAction": "Akcja mobilna",
-    "move": "Poruszanie",
-    "draw": "Rysowanie",
-    "download": "Pobierz",
-    "gridSizing": "Tryb zmiany rozmiaru gridu",
-    "drawingMode": "Tryb rysowania",
+    "undo": "Cofnij",
+    "download": "Pobierz wzór",
+    "downloadTip": "Obraz PNG z siatką, gotowy do druku",
     "language": "Język",
-    "clearCanvas": "Wyczyść planszę",
-    "clearCanvasTitle": "Wyczyść Planszę",
-    "confirmClearCanvas": "Czy na pewno chcesz wyczyścić całą planszę? Możesz ją przywrócić skrótem Ctrl+Z / ⌘+Z.",
-    "canvasCleared": "Plansza wyczyszczona!",
-    "yes": "Tak",
-    "no": "Nie",
-    "help": "Pomoc"
+    "darkMode": "Tryb ciemny",
+    "help": "Pomoc",
+    "closeHelp": "Zamknij pomoc"
+  },
+  "tool": {
+    "label": "Narzędzie",
+    "draw": "Rysuj",
+    "erase": "Gumka",
+    "move": "Przesuń"
+  },
+  "thread": {
+    "colorLabel": "Kolor nici",
+    "colorShort": "Kolor",
+    "colorPick": "Wybierz kolor nici",
+    "widthLabel": "Grubość nici",
+    "widthShort": "Grubość",
+    "widthValue": "{{value}} px"
+  },
+  "canvas": {
+    "label": "Kanwa",
+    "mode": "Rozmiar kanwy",
+    "paper": "Format papieru",
+    "custom": "Własny",
+    "format": "Format",
+    "orientation": "Orientacja",
+    "portrait": "Pionowo",
+    "landscape": "Poziomo",
+    "width": "Szerokość",
+    "height": "Wysokość",
+    "widthBoxes": "Szerokość w kwadratach",
+    "heightBoxes": "Wysokość w kwadratach",
+    "decreaseWidth": "Zmniejsz szerokość",
+    "increaseWidth": "Zwiększ szerokość",
+    "decreaseHeight": "Zmniejsz wysokość",
+    "increaseHeight": "Zwiększ wysokość",
+    "boxesHint": "W kwadratach 5 × 5 krzyżyków, do 50 na bok",
+    "clearsHint": "Zmiana rozmiaru czyści kanwę. Cofniesz ją skrótem {{shortcut}}",
+    "clearsHintTouch": "Zmiana rozmiaru czyści kanwę. Cofniesz ją przyciskiem Cofnij"
+  },
+  "fabric": {
+    "label": "Tkanina",
+    "white": "Biała",
+    "ecru": "Ecru",
+    "black": "Czarna",
+    "hint": "Kolor aidy, na której będziesz szyć. Pobrany wzór będzie miał to samo tło"
+  },
+  "photo": {
+    "label": "Wzór ze zdjęcia",
+    "short": "Zdjęcie",
+    "drop": "Upuść zdjęcie albo wybierz plik",
+    "formats": "JPG, PNG, WebP, BMP · zostaje w przeglądarce"
+  },
+  "clear": {
+    "label": "Wyczyść kanwę",
+    "short": "Wyczyść",
+    "title": "Wyczyścić kanwę?",
+    "confirm": "Wszystkie krzyżyki znikną. Cofniesz to skrótem {{shortcut}}",
+    "confirmTouch": "Wszystkie krzyżyki znikną. Cofniesz to przyciskiem Cofnij",
+    "yes": "Wyczyść",
+    "no": "Anuluj",
+    "done": "Kanwa wyczyszczona"
+  },
+  "readout": {
+    "custom": "Własny rozmiar",
+    "crosses": "{{w}} × {{h}} krzyżyków",
+    "crossesShort": "{{w}} × {{h}}",
+    "cm": "{{w}} × {{h}} cm",
+    "perCross": "5 mm / krzyżyk"
+  },
+  "legend": {
+    "title": "Kolory we wzorze",
+    "button": "Legenda",
+    "colors_one": "{{count}} kolor",
+    "colors_few": "{{count}} kolory",
+    "colors_many": "{{count}} kolorów",
+    "colors_other": "{{count}} koloru",
+    "total": "Razem",
+    "stitches_one": "{{count}} krzyżyk",
+    "stitches_few": "{{count}} krzyżyki",
+    "stitches_many": "{{count}} krzyżyków",
+    "stitches_other": "{{count}} krzyżyka",
+    "hint": "Kliknij kolor, żeby nim szyć. Liczby to krzyżyki, nie motki",
+    "hintTouch": "Stuknij kolor, żeby nim szyć. Liczby to krzyżyki, nie motki",
+    "nearestNote": "Nazwy to najbliższe nici z katalogu, według wyglądu na ekranie: przybliżenie, nie dokładny odpowiednik. Aplikacja nie jest powiązana z żadną z marek.",
+    "empty": "Narysuj coś albo wgraj zdjęcie, a kolory pojawią się tutaj",
+    "pick": "Szyj kolorem {{color}}"
+  },
+  "footer": {
+    "author": "Mateusz Świercz",
+    "code": "Kod na GitHubie",
+    "codeShort": "GitHub",
+    "sponsor": "Wesprzyj"
+  },
+  "stage": {
+    "zoom": "Powiększenie",
+    "zoomOut": "Pomniejsz",
+    "zoomIn": "Powiększ"
+  },
+  "more": {
+    "button": "Więcej",
+    "aria": "Więcej opcji",
+    "title": "Więcej opcji",
+    "close": "Zamknij"
   },
   "help": {
-    "title": "Jak Używać Narzędzi",
-    "gridSizing": {
-      "title": "Tryb Rozmiaru Gridu",
-      "description": "Wybierz gotowy format (A4, A5, A6) w trybie CM albo ustaw własną szerokość i wysokość w boxach. Zmiana rozmiaru czyści planszę; Ctrl+Z / ⌘+Z przywraca poprzedni wzór."
-    },
-    "drawingMode": {
-      "title": "Tryb Rysowania",
-      "description": "Przełączaj się między trybem Pędzla (fioletowy) a trybem Gumki (brązowy). W trybie Pędzla rysując wybranym kolorem. W trybie Gumki usuwasz to, co narysowałeś."
-    },
-    "clearCanvas": {
-      "title": "Wyczyść Planszę",
-      "description": "Czyści całą planszę po potwierdzeniu. Zmiana zdania? Naciśnij Ctrl+Z / ⌘+Z."
-    },
-    "colorPicker": {
-      "title": "Wybór Koloru",
-      "description": "Kliknij na pole wejściowe koloru, aby otworzyć selektor kolorów i wybrać kolor pędzla. Bieżący kolor jest pokazany w podglądzie."
-    },
-    "lineWidth": {
-      "title": "Szerokość Linii",
-      "description": "Dostosuj grubość uderzeń pędzla za pomocą suwaka. Zakres od 0,5 do 5 pikseli. Szersze linie są bardziej widoczne z odległości."
-    },
-    "download": {
-      "title": "Pobierz",
-      "description": "Eksportuj swoją ukończoną planszę rysunkową jako plik obrazu PNG. Pobiera się do domyślnego folderu pobierania."
-    },
-    "theme": {
-      "title": "Przełącznik Motywu",
-      "description": "Przełączaj się między trybem jasnym a trybem ciemnym. Przełącznik w górnym rzędzie zmienia całą stylizację interfejsu dla wygodnego przeglądania w różnych warunkach oświetlenia."
-    },
-    "language": {
-      "title": "Wybór Języka",
-      "description": "Wybierz między angielskim (🇬🇧) a polskim (🇵🇱). Cały interfejs i cały tekst pomocy zaktualizują się natychmiast."
-    },
-    "dragDrop": {
-      "title": "Wgranie Obrazu",
-      "description": "Przeciągnij i upuść plik obrazu na planszę lub użyj przycisku przesyłania, aby zaimportować obraz. Obraz zostanie przetworzony i zmapowany do twojej siatki do śledzenia."
-    },
-    "shortcuts": {
-      "title": "Skróty Klawiaturowe i Kontrolki",
-      "description": "Szybkie sposoby na kontrolę aplikacji:",
-      "undo": "Cofnij ostatnią czynność (także wgranie obrazu, czyszczenie i zmianę rozmiaru)"
-    }
+    "title": "Jak to działa",
+    "drawing": "Rysowanie",
+    "drawingText": "Kliknij albo przeciągnij po kratkach. Gumka usuwa krzyżyki tak samo",
+    "color": "Kolor i grubość",
+    "colorText": "Kolor wybierasz po lewej albo klikiem w legendzie. Grubość dotyczy nowych krzyżyków",
+    "canvas": "Kanwa",
+    "canvasText": "Format A4, A5 lub A6 albo własny rozmiar w kwadratach 5 × 5. Jeden krzyżyk to 5 mm",
+    "photo": "Wzór ze zdjęcia",
+    "photoText": "Zdjęcie zamienia się w krzyżyki w wybranym rozmiarze. Nie opuszcza przeglądarki",
+    "download": "Pobierz wzór",
+    "downloadText": "Zapisuje kanwę z siatką jako obraz, gotowy do druku",
+    "or": "lub",
+    "undoText": "cofa ostatni krok, także import, czyszczenie i zmianę rozmiaru"
   },
   "dragDrop": {
-    "dragHere": "Przeciągnij tutaj obraz lub",
-    "clickUpload": "Kliknij aby wgrać",
-    "incorrectFormat": "Nieprawidłowy format pliku. Akceptowane są tylko pliki obrazów.",
-    "uploadSuccess": "Obraz wgrany i przetworzony pomyślnie",
-    "loadFailed": "Dostarczony plik nie mógł być załadowany jako obraz",
-    "imageModal": {
-      "title": "Konfiguracja rozmiaru obrazu",
-      "originalSize": "Oryginalny rozmiar obrazu",
-      "selectGridSize": "Wybierz rozmiar gridu docelowego (kwadraty)",
-      "recommendedLabel": "Rekomendowany rozmiar",
-      "recommendedBoxes": "kwadratów (obliczony automatycznie)",
-      "widthLabel": "Szerokość (kwadraty)",
-      "heightLabel": "Wysokość (kwadraty)",
-      "processButton": "Przetwórz obraz",
-      "cancelButton": "Anuluj",
-      "tip": "Wskazówka: Wybierz wymiary pasujące do obecnych ustawień canvas'a dla najlepszych rezultatów. Większe gridy = prostsze wzory, mniejsze gridy = więcej szczegółów."
+    "incorrectFormat": "Nieprawidłowy format pliku. Wybierz obraz: JPG, PNG, WebP lub BMP.",
+    "uploadSuccess": "Wzór ze zdjęcia jest gotowy",
+    "loadFailed": "Nie udało się wczytać tego pliku jako obrazu"
+  },
+  "import": {
+    "title": "Wzór ze zdjęcia",
+    "close": "Zamknij",
+    "photo": "Zdjęcie",
+    "preview": "Podgląd wzoru",
+    "size": "Rozmiar w kwadratach",
+    "width": "Szerokość",
+    "height": "Wysokość",
+    "keepRatio": "Zachowaj proporcje",
+    "recommended": "Zalecane: {{w}} × {{h}}",
+    "crosses": "Krzyżyki",
+    "embroidery": "Haft",
+    "colors": "Kolory",
+    "tip": "Mniejsza siatka to prostszy wzór, większa to więcej szczegółów. Zdjęcie nie opuszcza przeglądarki",
+    "replaces": "Wzór zastąpi obecną kanwę. Cofniesz to skrótem {{shortcut}}",
+    "replacesTouch": "Wzór zastąpi obecną kanwę. Cofniesz to przyciskiem Cofnij",
+    "cancel": "Anuluj",
+    "create": "Utwórz wzór",
+    "pixels": "{{w}} × {{h}} px"
+  },
+  "sponsor": {
+    "label": "Wesprzyj autora",
+    "button": "Wesprzyj",
+    "optOut": "Nie pokazuj więcej",
+    "close": "Zamknij",
+    "texts": [
+      "Fajnie się projektowało? Kawa przy biurku to paliwo na kolejną funkcję",
+      "Wzór gotowy jak widok ze szczytu. A herbata na górze smakuje najlepiej",
+      "Krzyżyk do krzyżyka i jest wzór. Złotówka do złotówki i jest nowa funkcja",
+      "Igła nawleczona, wzór pobrany. Może drobne wsparcie na szlak?",
+      "Podoba się aplikacja? Obiad w schronisku dla autora i będzie jeszcze lepsza",
+      "Ten wzór powstał za darmo i niech tak zostanie. Możesz w tym pomóc"
+    ]
+  },
+  "panels": {
+    "hideAll": "Ukryj panele boczne",
+    "showAll": "Pokaż panele boczne",
+    "hide": {
+      "left": "Ukryj panel narzędzi",
+      "right": "Ukryj panel legendy"
+    },
+    "show": {
+      "left": "Pokaż panel narzędzi",
+      "right": "Pokaż panel legendy"
     }
-  },
-  "sizes": {
-    "a4": "A4",
-    "a5": "A5",
-    "a6": "A6",
-    "portrait": "Portret",
-    "landscape": "Krajobraz"
-  },
-  "theme": {
-    "light": "☀️ Tryb jasny",
-    "dark": "🌙 Tryb ciemny"
   }
 }

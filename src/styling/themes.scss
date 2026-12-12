@@ -1,128 +1,163 @@
-// src/styling/themes.scss
-// Zmienne tematyczne dla jasnego i ciemnego trybu
+// Design tokens. Light is the default; ThemeContext sets data-theme on <html>.
+// The same values feed antd in src/styling/antdTheme.ts — keep the two in sync.
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --page: #f6f5f3;
+  --panel: #ffffff;
+  --raised: #f0eeea; // segmented track, selected row, hover
+  --thumb: #ffffff; // segment thumb
+  --knob: #ffffff;
+  --text: #1c1a17;
+  --text2: #57534e;
+  --muted: #78716c;
+  --ink: 28, 26, 23; // text colour as r,g,b, for hairlines at any alpha
+  --press: #e7e4df;
+  --press2: #dedad3;
+  --sunk: #faf9f7;
+  --danger: #a3262e;
+  --track: #f0eeea;
+  --shadow-canvas: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(40, 30, 20, 0.1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #141210;
+  --panel: #1d1b19;
+  --raised: #2a2724;
+  --thumb: #3a3632;
+  --knob: #ece8e3;
+  --text: #ece8e3;
+  --text2: #b5aea6;
+  --muted: #8c857d;
+  --ink: 236, 232, 227;
+  --press: #34302c;
+  --press2: #3d3935;
+  --sunk: #191715;
+  --danger: #e2676d;
+  --track: #3a3632;
+  // fabric stays at full brightness; only the shadow deepens
+  --shadow-canvas: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.45);
+}
 
 :root {
-  // Kolory - tryb jasny (domyślny)
-  --bg-primary: #ffffff;
-  --bg-secondary: #f5f5f5;
-  --bg-tertiary: #fafafa;
-  
-  --text-primary: #000000;
-  --text-secondary: #666666;
-  --text-tertiary: #999999;
-  
-  --border-color: #d9d9d9;
-  --border-light: #f0f0f0;
-  
-  --canvas-bg: rgba(240, 240, 240, 0.5);
-  --canvas-grid: #e0e0e0;
-  --canvas-grid-major: #b0b0b0;
-  
-  --button-bg: #1890ff;
-  --button-hover: #40a9ff;
-  --button-text: #ffffff;
-  
-  --input-bg: #ffffff;
-  --input-border: #d9d9d9;
-  --input-placeholder: #bfbfbf;
-  
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
-  --shadow-md: 0 3px 6px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 9px 28px rgba(0, 0, 0, 0.15);
+  --hairline: rgba(var(--ink), 0.08);
+  --line: rgba(var(--ink), 0.1);
+  --line-strong: rgba(var(--ink), 0.14);
+  // primary action: linen, in both themes
+  --linen: #efe6d2;
+  --linen-hover: #e8ddc6;
+  --linen-ring: rgba(96, 78, 52, 0.3);
+  --linen-text: #1c1a17;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --font-ui: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --shadow-pop: 0 0 0 1px var(--hairline), 0 12px 32px rgba(0, 0, 0, 0.12);
 }
 
-// Zmienne tematyczne - tryb ciemny
-[data-theme="dark"] {
-  --bg-primary: #141414;
-  --bg-secondary: #1f1f1f;
-  --bg-tertiary: #262626;
-  
-  --text-primary: #ffffff;
-  --text-secondary: #d9d9d9;
-  --text-tertiary: #999999;
-  
-  --border-color: #434343;
-  --border-light: #303030;
-  
-  --canvas-bg: rgba(10, 10, 10, 0.25);
-  --canvas-grid: #2a2a2a;
-  --canvas-grid-major: #404040;
-  
-  --button-bg: #177ddc;
-  --button-hover: #1890ff;
-  --button-text: #ffffff;
-  
-  --input-bg: #1f1f1f;
-  --input-border: #434343;
-  --input-placeholder: #595959;
-  
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 3px 6px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 9px 28px rgba(0, 0, 0, 0.6);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-// Zastosuj do elementów
+html,
+body,
+#root {
+  height: 100%;
+}
+
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden; // the app is a fixed-viewport editor; panels and the canvas scroll themselves
+  transition: background-color 220ms var(--ease), color 220ms var(--ease);
 }
 
-canvas {
-  background-color: var(--canvas-bg);
+button,
+input {
+  font: inherit;
+  color: inherit;
 }
 
-input[type="color"],
-input[type="text"],
-input[type="number"],
-input[type="date"] {
-    background-color: var(--input-bg);
-    color: var(--text-primary);
-    border-color: var(--input-border);
-    
-    &::placeholder {
-        color: var(--input-placeholder);
-    }
+a {
+  color: var(--text2);
+  &:hover {
+    color: var(--text);
+  }
 }
 
-button {
-    background-color: var(--button-bg);
-    color: var(--button-text);
-    
-    // &:hover {
-    //     background-color: var(--button-hover);
-    // }
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }
 
-.ant-select-selector,
-.ant-input {
-    background-color: var(--input-bg) !important;
-    border-color: var(--input-border) !important;
-    color: var(--text-primary) !important;
+.mono {
+  font-family: var(--font-mono);
 }
 
-.ant-select-item-option {
-    background-color: var(--bg-secondary) !important;
-    color: var(--text-primary) !important;
-    
-    &:hover {
-        background-color: var(--bg-tertiary) !important;
-    }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.header,
-.section {
-    background-color: var(--bg-secondary);
-    border-color: var(--border-color);
+// Popovers: 180 ms fade + 6 px slide. Wired in through transitionName="pop" on Popover.
+.pop-enter,
+.pop-appear {
+  opacity: 0;
+}
+.pop-enter-active,
+.pop-appear-active {
+  animation: pop-in 180ms var(--ease) both;
+}
+.pop-leave-active {
+  animation: pop-out 120ms var(--ease) both;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--pop-dx, 0), var(--pop-dy, -6px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop-out {
+  to {
+    opacity: 0;
+  }
+}
+.pop-side {
+  --pop-dx: -6px;
+  --pop-dy: 0;
+}
+.pop-up {
+  --pop-dy: 6px;
 }
 
-.label-file-upload {
-    border-color: var(--border-color);
-    background-color: var(--bg-tertiary);
-    color: var(--text-primary);
-    
-    &.drag-active {
-        background-color: var(--bg-secondary);
-        border-color: var(--button-bg);
-    }
+// All motion off. 0.01 ms rather than none, so animationend/transitionend handlers still fire.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
 }
