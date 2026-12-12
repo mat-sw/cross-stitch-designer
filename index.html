@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -14,10 +14,51 @@
       } catch (e) {}
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Projektant wyszywania</title>
+    <title>Projektant wzorów do haftu krzyżykowego online | Wyszywanko</title>
+    <meta name="description" content="Darmowy projektant wzorów do haftu krzyżykowego w przeglądarce. Rysuj krzyżyki albo zamień zdjęcie we wzór z legendą kolorów i pobierz go jako PNG. Bez rejestracji, zdjęcia nie opuszczają Twojego urządzenia." />
+    <link rel="canonical" href="https://mat-sw.github.io/cross-stitch-designer/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wyszywanko" />
+    <meta property="og:title" content="Projektant wzorów do haftu krzyżykowego online" />
+    <meta property="og:description" content="Narysuj wzór albo zamień zdjęcie we wzór do haftu krzyżykowego. Za darmo, bez rejestracji, w przeglądarce." />
+    <meta property="og:url" content="https://mat-sw.github.io/cross-stitch-designer/" />
+    <meta property="og:image" content="https://mat-sw.github.io/cross-stitch-designer/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Wyszywanko",
+        "alternateName": "Cross-stitch designer",
+        "url": "https://mat-sw.github.io/cross-stitch-designer/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (web browser)",
+        "inLanguage": ["pl", "en"],
+        "description": "Projektant wzorów do haftu krzyżykowego: rysowanie krzyżyków lub zamiana zdjęcia we wzór, legenda kolorów, eksport do PNG.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+        "author": { "@type": "Person", "name": "Mateusz Świercz", "url": "https://github.com/mat-sw" }
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Static copy for crawlers and link previews; React replaces it on load -->
+      <main style="max-width:42rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif;line-height:1.5">
+        <h1>Projektant wzorów do haftu krzyżykowego online</h1>
+        <p>Wyszywanko to darmowy generator wzorów do haftu krzyżykowego, który działa w przeglądarce. Rysuj krzyżyki na siatce aida albo zamień zdjęcie we wzór: wybierz rozmiar kanwy, zobacz podgląd i liczbę kolorów, a gotowy wzór z legendą pobierz jako PNG.</p>
+        <ul>
+          <li>Narzędzia rysuj i gumka, wybór koloru i grubości nitki, cofanie (Ctrl/⌘+Z)</li>
+          <li>Wzór ze zdjęcia z podglądem na żywo, legenda z liczbą krzyżyków każdego koloru</li>
+          <li>Kanwa A4, A5, A6 lub własny rozmiar, tkanina biała, ecru lub czarna</li>
+          <li>Bez rejestracji i bez śledzenia: zdjęcia nie opuszczają Twojego urządzenia</li>
+        </ul>
+        <p>Wymagana jest włączona obsługa JavaScript. English: a free in-browser cross-stitch pattern designer that turns photos into patterns.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

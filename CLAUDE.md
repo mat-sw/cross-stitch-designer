@@ -58,6 +58,7 @@ Deployed to GitHub Pages (static `dist/`) by `.github/workflows/deploy.yml` on e
 
 - File names are case-sensitive on the CI runner (Linux): import paths must match the tracked file name exactly (macOS hides mismatches).
 - Heavy antd parts are lazy: `ImportDialog` (`React.lazy` in `PhotoImport`) and the colour picker (`ColorField`, imported from `antd/es/color-picker`). Keep other antd imports as named imports from `'antd'`.
+- SEO lives in `index.html` (meta, Open Graph, JSON-LD, static Polish copy inside `#root` that React replaces) and `public/` (`sitemap.xml`, `og-image.jpg`, the Google Search Console verification file: keep it). `robots.txt` is useless on a project site (must be at the host root), so there is none.
 - `public/THIRD_PARTY_NOTICES.md` lists the shipped packages and the OFL font licences; refresh it when runtime dependencies change.
 - Pixel arrays are always `pixels[y][x]` (row, column).
 - A cell is identified by its pixel coordinates `x * unit, y * unit`; the board lookup key is `` `${x},${y}` ``.
