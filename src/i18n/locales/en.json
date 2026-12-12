@@ -66,7 +66,8 @@
     "label": "Pattern from a photo",
     "short": "Photo",
     "drop": "Drop a photo or choose a file",
-    "formats": "JPG, PNG, WebP, BMP · stays in your browser"
+    "formats": "JPG, PNG, WebP, BMP · stays in your browser",
+    "pasteHint": "You can also paste an image: {{shortcut}}"
   },
   "clear": {
     "label": "Clear canvas",
@@ -125,7 +126,7 @@
     "canvas": "Canvas",
     "canvasText": "A4, A5 or A6, or a custom size in boxes of 5 × 5. One cross is 5 mm",
     "photo": "Pattern from a photo",
-    "photoText": "A photo is turned into crosses at the size you choose. It never leaves your browser",
+    "photoText": "A photo is turned into crosses at the size you choose. It never leaves your browser. You can also paste an image from the clipboard (Ctrl+V / ⌘V)",
     "download": "Download pattern",
     "downloadText": "Saves the canvas with its grid as an image, ready to print",
     "or": "or",
@@ -137,6 +138,7 @@
     "loadFailed": "This file could not be loaded as an image"
   },
   "import": {
+    "pasted": "Pasted image",
     "title": "Pattern from a photo",
     "close": "Close",
     "photo": "Photo",

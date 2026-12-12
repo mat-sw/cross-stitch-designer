@@ -66,7 +66,8 @@
     "label": "Wzór ze zdjęcia",
     "short": "Zdjęcie",
     "drop": "Upuść zdjęcie albo wybierz plik",
-    "formats": "JPG, PNG, WebP, BMP · zostaje w przeglądarce"
+    "formats": "JPG, PNG, WebP, BMP · zostaje w przeglądarce",
+    "pasteHint": "Możesz też wkleić obraz: {{shortcut}}"
   },
   "clear": {
     "label": "Wyczyść kanwę",
@@ -129,7 +130,7 @@
     "canvas": "Kanwa",
     "canvasText": "Format A4, A5 lub A6 albo własny rozmiar w kwadratach 5 × 5. Jeden krzyżyk to 5 mm",
     "photo": "Wzór ze zdjęcia",
-    "photoText": "Zdjęcie zamienia się w krzyżyki w wybranym rozmiarze. Nie opuszcza przeglądarki",
+    "photoText": "Zdjęcie zamienia się w krzyżyki w wybranym rozmiarze. Nie opuszcza przeglądarki. Możesz też wkleić obraz ze schowka (Ctrl+V / ⌘V)",
     "download": "Pobierz wzór",
     "downloadText": "Zapisuje kanwę z siatką jako obraz, gotowy do druku",
     "or": "lub",
@@ -141,6 +142,7 @@
     "loadFailed": "Nie udało się wczytać tego pliku jako obrazu"
   },
   "import": {
+    "pasted": "Wklejony obraz",
     "title": "Wzór ze zdjęcia",
     "close": "Zamknij",
     "photo": "Zdjęcie",

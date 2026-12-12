@@ -8,6 +8,9 @@ import { useCanvas } from '../../context/CanvasContext';
 const ImportDialog = lazy(() => import('./ImportDialog'));
 
 const validFileExtension = ['jpg', 'png', 'jpeg', 'bmp', 'webp'];
+const validMime = ['image/jpeg', 'image/png', 'image/bmp', 'image/webp'];
+// A pasted image can arrive without a file extension, so the MIME type counts too
+const isImageFile = (f: File) => validMime.includes(f.type) || validFileExtension.includes(f.name.toLowerCase().split('.').at(-1)!);
 
 type PhotoImportContextType = {
     /** Opens the file chooser. */
@@ -25,7 +28,7 @@ export function usePhotoImport(): PhotoImportContextType {
 }
 
 /**
- * Owns the file input, window-wide drop handling and the size dialog, so any trigger
+ * Owns the file input, window-wide drop and paste handling and the size dialog, so any trigger
  * (sidebar dropzone, tablet rail button, phone sheet) just calls `pick()`.
  * The pipeline itself is unchanged: scaleImage → compressImage → pixelsToBoard → loadImage.
  */
@@ -43,8 +46,8 @@ export function PhotoImportProvider({ children }: { children: ReactNode }) {
     // The decoded image waiting for the size dialog; pixels are read only after confirming
     const pendingImage = useRef<HTMLImageElement | null>(null);
 
-    const handleFile = useCallback((f: File) => {
-        if (!validFileExtension.includes(f.name.toLowerCase().split('.').at(-1)!)) {
+    const handleFile = useCallback((f: File, pasted = false) => {
+        if (!isImageFile(f)) {
             showNotification({ message: t('dragDrop.incorrectFormat'), type: NotificationTypes.warning });
             return;
         }
@@ -54,7 +57,7 @@ export function PhotoImportProvider({ children }: { children: ReactNode }) {
             URL.revokeObjectURL(url);
             pendingImage.current = img;
             const rec = getRecommendedCanvasSize(img.width, img.height);
-            setFile({ name: f.name, width: img.width, height: img.height });
+            setFile({ name: pasted ? t('import.pasted') : f.name, width: img.width, height: img.height });
             setRecommended(rec);
             setSelected(rec);
             setOpen(true);
@@ -87,6 +90,25 @@ export function PhotoImportProvider({ children }: { children: ReactNode }) {
             window.removeEventListener('drop', drop);
         };
     }, [handleFile]);
+
+    // Ctrl/Cmd+V anywhere imports an image from the clipboard; text fields keep their normal paste.
+    useEffect(() => {
+        const onPaste = (e: ClipboardEvent) => {
+            const el = e.target instanceof HTMLElement ? e.target : null;
+            if (el && (el.isContentEditable || el.closest('input, textarea, select'))) return;
+            const files = Array.from(e.clipboardData?.files ?? []);
+            if (!files.length) return;
+            const f = files.find(isImageFile);
+            if (!f) {
+                showNotification({ message: t('dragDrop.incorrectFormat'), type: NotificationTypes.warning });
+                return;
+            }
+            e.preventDefault();
+            handleFile(f, true);
+        };
+        window.addEventListener('paste', onPaste);
+        return () => window.removeEventListener('paste', onPaste);
+    }, [handleFile, t]);
 
     const close = () => {
         setOpen(false);
