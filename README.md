@@ -46,6 +46,10 @@ nie ma serwera ani śledzenia. Aplikacja online: <https://mat-sw.github.io/cross
 Kod jest dostępny na licencji PolyForm Noncommercial (użycie niekomercyjne); wzory, które stworzysz, są Twoje,
 także do użytku komercyjnego.
 
+## Contributing
+
+Issues and ideas are welcome. Code contributions are accepted under the terms in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 This project is **source-available** under the [PolyForm Noncommercial License 1.0.0](LICENSE).
