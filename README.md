@@ -37,3 +37,16 @@ Don't be scared of mistakes! If any occures, just switch from fill-mode to erase
 
 ## Cross stitch
 See many example patterns on [Pinterest](https://pl.pinterest.com/handmadebydoris/cross-stitch-patterns/).
+## License
+
+This project is **source-available** under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+
+- You may use, copy, modify and share the code for any **noncommercial** purpose: personal projects,
+  hobby, study, research, schools, charities and public institutions.
+- **Commercial use** of the code (for example building it into a paid product or a company's website or
+  shop) needs a separate commercial license. To ask for one, message me on
+  [LinkedIn](https://www.linkedin.com/in/mateusz-swiercz-43654230a/) or open an issue titled
+  "Commercial license" (no details needed there, I will reply with a private contact).
+- Sponsoring the project is a voluntary donation: thank you, but it does not grant a commercial license.
+- **Patterns you create with the app are yours.** You may use, print, share and sell them however you
+  like, including commercially. This permission is in addition to the license terms.
