@@ -51,7 +51,7 @@ function App() {
                     <PhotoImportProvider>
                         <AppShell />
                         <Toasts />
-                        {import.meta.env.DEV && <DebugPanel />}
+                        {import.meta.env.DEV && import.meta.env.VITE_DEBUG_PANEL && <DebugPanel />}
                     </PhotoImportProvider>
                 </CanvasProvider>
             </AntdTheme>
