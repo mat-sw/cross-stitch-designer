@@ -1,10 +1,11 @@
-import { createContext, ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, lazy, ReactNode, Suspense, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import showNotification, { NotificationTypes } from '../../func/showNotification';
 import { getRecommendedCanvasSize } from '../../func/recommendCanvasSize';
 import { scaleImage, compressImage, pixelsToBoard } from '../../canvas-func/ImageScaling';
 import { useCanvas } from '../../context/CanvasContext';
-import ImportDialog from './ImportDialog';
+// only needed once a photo is picked
+const ImportDialog = lazy(() => import('./ImportDialog'));
 
 const validFileExtension = ['jpg', 'png', 'jpeg', 'bmp', 'webp'];
 
@@ -126,16 +127,20 @@ export function PhotoImportProvider({ children }: { children: ReactNode }) {
                 }}
             />
             {children}
-            <ImportDialog
-                open={open}
-                image={pendingImage.current}
-                file={file}
-                selected={selected}
-                recommended={recommended}
-                onChange={setSelected}
-                onCancel={close}
-                onConfirm={process}
-            />
+            {file && (
+                <Suspense fallback={null}>
+                    <ImportDialog
+                        open={open}
+                        image={pendingImage.current}
+                        file={file}
+                        selected={selected}
+                        recommended={recommended}
+                        onChange={setSelected}
+                        onCancel={close}
+                        onConfirm={process}
+                    />
+                </Suspense>
+            )}
         </PhotoImportContext.Provider>
     );
 }
