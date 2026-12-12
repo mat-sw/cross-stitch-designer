@@ -1,5 +1,5 @@
 import { Button, Tooltip } from 'antd';
-import { Download, Maximize2, Minimize2 } from 'lucide-react';
+import { Download, FoldHorizontal, Fullscreen, Minimize, UnfoldHorizontal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { canvasFrontID, canvasBackID } from "../Exports";
 import { useLayout } from '../hooks/useMedia';
@@ -12,7 +12,7 @@ import LanguageSwitch from './controls/LanguageSwitch';
 import ThemeSwitch from './controls/ThemeSwitch';
 import HelpButton from './controls/HelpButton';
 
-export default function Header({ panelsHidden, onTogglePanels }: { panelsHidden?: boolean; onTogglePanels?: () => void }) {
+export default function Header({ panelsHidden, onTogglePanels, fit, onToggleFit }: { panelsHidden?: boolean; onTogglePanels?: () => void; fit?: boolean; onToggleFit?: () => void }) {
     const { t } = useTranslation();
     const { layout } = useLayout();
     const { afterDownload } = useSponsorReminder();
@@ -55,10 +55,18 @@ export default function Header({ panelsHidden, onTogglePanels }: { panelsHidden?
                 <>
                     <IconButton
                         label={t(panelsHidden ? 'panels.showAll' : 'panels.hideAll')}
-                        icon={panelsHidden ? <Minimize2 size={18} strokeWidth={1.5} aria-hidden="true" /> : <Maximize2 size={18} strokeWidth={1.5} aria-hidden="true" />}
+                        icon={panelsHidden ? <FoldHorizontal size={18} strokeWidth={1.5} aria-hidden="true" /> : <UnfoldHorizontal size={18} strokeWidth={1.5} aria-hidden="true" />}
                         aria-pressed={!!panelsHidden}
                         onClick={onTogglePanels}
                     />
+                    {onToggleFit && (
+                        <IconButton
+                            label={t(fit ? 'stage.fitOff' : 'stage.fit')}
+                            icon={fit ? <Minimize size={18} strokeWidth={1.5} aria-hidden="true" /> : <Fullscreen size={18} strokeWidth={1.5} aria-hidden="true" />}
+                            aria-pressed={!!fit}
+                            onClick={onToggleFit}
+                        />
+                    )}
                     <UndoButton />
                     <span className="header__divider" aria-hidden="true" />
                     <LanguageSwitch />

@@ -113,7 +113,9 @@
   "stage": {
     "zoom": "Powiększenie",
     "zoomOut": "Pomniejsz",
-    "zoomIn": "Powiększ"
+    "zoomIn": "Powiększ",
+    "fit": "Dopasuj kanwę do ekranu",
+    "fitOff": "Rozmiar rzeczywisty"
   },
   "more": {
     "button": "Więcej",

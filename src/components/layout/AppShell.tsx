@@ -38,6 +38,7 @@ export default function AppShell() {
     const colorCount = useLegend(state.board).length;
     const [legendOpen, setLegendOpen] = useState(false);
     const [zoom, setZoom] = useState(1);
+    const [fit, setFit] = useState(false);
     const [leftHidden, setLeftHidden] = useState(false);
     const [rightHidden, setRightHidden] = useState(false);
     const zi = ZOOMS.indexOf(zoom);
@@ -60,7 +61,7 @@ export default function AppShell() {
 
     return (
         <div className="app">
-            <Header panelsHidden={allHidden} onTogglePanels={toggleAll} />
+            <Header panelsHidden={allHidden} onTogglePanels={toggleAll} fit={fit} onToggleFit={layout === 'desktop' ? () => setFit(!fit) : undefined} />
             <div className="body">
                 {layout === 'desktop' && <Collapse side="left" hidden={leftHidden} width={288}><Sidebar onHide={() => hide('left')} /></Collapse>}
                 {layout === 'tablet' && <Collapse side="left" hidden={leftHidden} width={96}><ToolRail onHide={() => hide('left')} /></Collapse>}
@@ -87,7 +88,7 @@ export default function AppShell() {
                     <div className={`stage__scroll ${layout === 'tablet' && legendOpen ? 'has-panel' : ''}`}>
                         <div className="stage__inner">
                             {layout === 'desktop' && <SizeReadout />}
-                            <MyCanvas zoom={layout === 'tablet' ? zoom : 1} />
+                            <MyCanvas zoom={layout === 'tablet' ? zoom : 1} fit={fit && layout === 'desktop'} />
                         </div>
                     </div>
 

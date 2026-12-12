@@ -109,7 +109,9 @@
   "stage": {
     "zoom": "Zoom",
     "zoomOut": "Zoom out",
-    "zoomIn": "Zoom in"
+    "zoomIn": "Zoom in",
+    "fit": "Fit canvas to screen",
+    "fitOff": "Actual size"
   },
   "more": {
     "button": "More",

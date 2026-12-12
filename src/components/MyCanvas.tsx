@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import DrawX from "../canvas-func/DrawX";
 import DrawGrid from "../canvas-func/DrawCheckedGrid";
 import Erase from "../canvas-func/Erase";
@@ -13,7 +13,7 @@ import { useCanvas } from "../context/CanvasContext";
 const RULER_LEFT = 24;
 const RULER_TOP = 20;
 
-export default function MyCanvas({ zoom = 1 }: { zoom?: number }) {
+export default function MyCanvas({ zoom = 1, fit = false }: { zoom?: number; fit?: boolean }) {
     const canvasFront = useRef<HTMLCanvasElement>(null);
     const markerRef = useRef<HTMLDivElement>(null);
     const tagRef = useRef<HTMLSpanElement>(null);
@@ -144,12 +144,33 @@ export default function MyCanvas({ zoom = 1 }: { zoom?: number }) {
     const { cols, rows, widthMm, heightMm } = gridSize(state);
     const frameW = RULER_LEFT + widthMm * mmToPx;
     const frameH = RULER_TOP + heightMm * mmToPx;
+    // "Fit to screen": the zoom at which the whole frame fits the scroll area (never above 100%)
+    const boxRef = useRef<HTMLDivElement>(null);
+    const [fitZoom, setFitZoom] = useState(1);
+    useLayoutEffect(() => {
+        const box = boxRef.current;
+        const inner = box?.parentElement;
+        const scroll = inner?.parentElement;
+        if (!fit || !box || !inner || !scroll) return;
+        const measure = () => {
+            const cs = getComputedStyle(inner);
+            const availW = scroll.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+            const availH = scroll.clientHeight - (inner.offsetHeight - box.offsetHeight); // padding + whatever sits above the canvas
+            // floor + 1px slack: a scrollbar flickering in and out would otherwise make the zoom oscillate
+            setFitZoom(Math.max(0.1, Math.floor(Math.min(1, (availW - 1) / frameW, (availH - 1) / frameH) * 100) / 100));
+        };
+        measure();
+        const ro = new ResizeObserver(measure);
+        ro.observe(scroll);
+        return () => ro.disconnect();
+    }, [fit, frameW, frameH]);
+    const z = fit ? fitZoom : zoom;
     const marks = (count: number) => Array.from({ length: Math.floor(count / 10) }, (_, i) => (i + 1) * 10);
 
     return (
-        <div className="zoom-box" style={{ width: frameW * zoom, height: frameH * zoom }}>
+        <div className="zoom-box" ref={boxRef} style={{ width: frameW * z, height: frameH * z }}>
             <div className={`frame frame--${fabric}`} id="canvas-section"
-                style={{ width: frameW, height: frameH, transform: zoom === 1 ? undefined : `scale(${zoom})` }}>
+                style={{ width: frameW, height: frameH, transform: z === 1 ? undefined : `scale(${z})` }}>
                 {marks(cols).map(n => (
                     <span key={`c${n}`} className="ruler ruler--col" aria-hidden="true" style={{ left: RULER_LEFT + n * unit - 12 }}>{n}</span>
                 ))}
