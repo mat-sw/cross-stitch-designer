@@ -1,9 +1,10 @@
 import { lazy, Suspense } from 'react';
-import { Pipette } from 'lucide-react';
+import { Palette } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useCanvas } from '../../context/CanvasContext';
 import { Color } from '../../func/types';
-import { threadLabel } from '../../colors/catalogue';
+import { useThreadLabel } from '../../colors/catalogue';
+import ColorPanel from './ColorPanel';
 
 // antd's picker drags in Select, InputNumber and friends (~100 kB): load it after first paint, the plain button works meanwhile
 const ColorPicker = lazy(() => import('antd/es/color-picker'));
@@ -13,10 +14,10 @@ export default function ColorField({ variant = 'row' }: { variant?: 'row' | 'til
     const { t } = useTranslation();
     const { state, actions } = useCanvas();
     const hex = state.color;
-    const name = threadLabel(hex);
+    const name = useThreadLabel()(hex);
 
     const swatch = (
-        <button type="button" className={`colorfield colorfield--${variant} ${variant === 'tile' ? 'rail' : ''}`} aria-label={`${t('thread.colorPick')}: ${hex}`}>
+        <button type="button" className={`colorfield colorfield--${variant} ${variant === 'tile' ? 'rail' : ''}`} aria-label={`${t('thread.colorPick')}: ${hex}`} title={name}>
             <span className="colorfield__swatch" style={{ background: hex }} />
             {variant === 'tile' ? (
                 <span className="colorfield__label">{t('thread.colorShort')}</span>
@@ -26,7 +27,7 @@ export default function ColorField({ variant = 'row' }: { variant?: 'row' | 'til
                         {name && <span className="colorfield__name">{name}</span>}
                         <span className="colorfield__hex mono">{hex}</span>
                     </span>
-                    {variant === 'row' && <Pipette size={16} strokeWidth={1.5} aria-hidden="true" className="colorfield__icon" />}
+                    {variant === 'row' && <Palette size={16} strokeWidth={1.5} aria-hidden="true" className="colorfield__icon" />}
                 </>
             )}
         </button>
@@ -41,6 +42,7 @@ export default function ColorField({ variant = 'row' }: { variant?: 'row' | 'til
                 format="hex"
                 placement={variant === 'tile' ? 'rightTop' : variant === 'chip' ? 'topLeft' : 'bottomLeft'}
                 arrow={false}
+                panelRender={(panel) => <ColorPanel custom={panel} />}
             >
                 {swatch}
             </ColorPicker>

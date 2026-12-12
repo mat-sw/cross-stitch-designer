@@ -18,6 +18,8 @@ export interface CanvasState extends Sizing {
     color: Color;
     lineWidth: number;
     draw: boolean;
+    /** Pipette tool: a click on a cross takes its colour. Any draw/erase choice switches it off. */
+    picking: boolean;
     mobileAction: boolean;
     /** Aida colour: a view setting, not part of undo history. */
     fabric: Fabric;
@@ -31,6 +33,7 @@ export interface CanvasActions {
     setColor: (color: Color) => void;
     setLineWidth: (width: number) => void;
     setDraw: (draw: boolean) => void;
+    setPicking: (picking: boolean) => void;
     setMobileAction: (mobileAction: boolean) => void;
     setFabric: (fabric: Fabric) => void;
     /** Changes the grid and clears the board (undoable). */
@@ -58,6 +61,7 @@ const initialState: CanvasState = {
     color: '#000000',
     lineWidth: 2,
     draw: true,
+    picking: false,
     preSizes: true,
     mobileAction: true,
     fabric: 'ecru',
@@ -80,7 +84,8 @@ export function CanvasProvider({ children }: { children: ReactNode }) {
     const actions: CanvasActions = {
         setColor: (color) => setState(prev => ({ ...prev, color })),
         setLineWidth: (lineWidth) => setState(prev => ({ ...prev, lineWidth })),
-        setDraw: (draw) => setState(prev => ({ ...prev, draw })),
+        setDraw: (draw) => setState(prev => ({ ...prev, draw, picking: false })),
+        setPicking: (picking) => setState(prev => ({ ...prev, picking })),
         setMobileAction: (mobileAction) => setState(prev => ({ ...prev, mobileAction })),
         setFabric: (fabric) => setState(prev => ({ ...prev, fabric })),
         setSizing: (patch) => setState(prev => {

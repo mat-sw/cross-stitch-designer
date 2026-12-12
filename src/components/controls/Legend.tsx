@@ -5,7 +5,7 @@ import { useLayout } from '../../hooks/useMedia';
 import { toHex } from '../../func/colors';
 import { Color } from '../../func/types';
 import { useLegend } from '../../hooks/useLegend';
-import { threadLabel } from '../../colors/catalogue';
+import { useThreadLabel } from '../../colors/catalogue';
 import LegendRow from '../ui/LegendRow';
 
 /** One row per colour on the board, most used first. Clicking a row picks that colour and the Draw tool. */
@@ -13,6 +13,7 @@ export default function Legend() {
     const { t } = useTranslation();
     const { touch } = useLayout();
     const { state, actions } = useCanvas();
+    const threadLabel = useThreadLabel();
     // deferred: the list may have hundreds of rows after a photo import, drawing must not wait for it
     const rows = useLegend(useDeferredValue(state.board));
     const total = rows.reduce((n, r) => n + r.count, 0);

@@ -1,18 +1,18 @@
-import { Brush, Eraser, Hand } from 'lucide-react';
+import { Brush, Eraser, Hand, Pipette } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useCanvas } from '../../context/CanvasContext';
 import SegmentedControl from '../ui/SegmentedControl';
 
-type Tool = 'draw' | 'erase' | 'move';
+type Tool = 'draw' | 'erase' | 'pick' | 'move';
 
 /**
- * Rysuj / Gumka (/ Przesuń on touch layouts). Maps onto the existing flags:
- * `draw` = brush vs eraser, `mobileAction` = paint vs pan with a finger.
+ * Rysuj / Gumka / Pipeta (/ Przesuń on touch layouts). Maps onto the existing flags:
+ * `draw` = brush vs eraser, `picking` = pipette, `mobileAction` = paint vs pan with a finger.
  */
 export default function ToolSwitch({ withMove = false, vertical = false }: { withMove?: boolean; vertical?: boolean }) {
     const { t } = useTranslation();
     const { state, actions } = useCanvas();
-    const tool: Tool = withMove && !state.mobileAction ? 'move' : state.draw ? 'draw' : 'erase';
+    const tool: Tool = withMove && !state.mobileAction ? 'move' : state.picking ? 'pick' : state.draw ? 'draw' : 'erase';
 
     const pick = (next: Tool) => {
         if (next === 'move') {
@@ -20,7 +20,8 @@ export default function ToolSwitch({ withMove = false, vertical = false }: { wit
             return;
         }
         actions.setMobileAction(true);
-        actions.setDraw(next === 'draw');
+        if (next === 'pick') actions.setPicking(true);
+        else actions.setDraw(next === 'draw');
     };
 
     const icon = (I: typeof Brush) => <I size={vertical ? 18 : 16} strokeWidth={1.5} aria-hidden="true" />;
@@ -35,6 +36,7 @@ export default function ToolSwitch({ withMove = false, vertical = false }: { wit
             options={[
                 { value: 'draw', label: t('tool.draw'), icon: icon(Brush) },
                 { value: 'erase', label: t('tool.erase'), icon: icon(Eraser) },
+                { value: 'pick', label: t('tool.pick'), icon: icon(Pipette), title: t('tool.pickHint') },
                 ...(withMove ? [{ value: 'move' as const, label: t('tool.move'), icon: icon(Hand) }] : []),
             ]}
         />

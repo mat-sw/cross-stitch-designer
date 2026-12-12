@@ -4,6 +4,7 @@ import DrawGrid from "../canvas-func/DrawCheckedGrid";
 import Erase from "../canvas-func/Erase";
 import { canvasBackID, canvasFrontID, mmToPx, unit, X } from "../Exports";
 import { gridSize } from "../func/gridSize";
+import { toHex } from "../func/colors";
 
 import '../styling/canvas.scss';
 import { useCanvas } from "../context/CanvasContext";
@@ -17,14 +18,16 @@ export default function MyCanvas({ zoom = 1 }: { zoom?: number }) {
     const markerRef = useRef<HTMLDivElement>(null);
     const tagRef = useRef<HTMLSpanElement>(null);
     const { state, actions } = useCanvas();
-    const { mobileAction, size, color, lineWidth, orientation, preSizes: sizingType, boxesHeight: height, boxesWidth: width, board, draw, redrawKey, fabric } = state;
-    const { applyBoard, undo } = actions;
+    const { mobileAction, size, color, lineWidth, orientation, preSizes: sizingType, boxesHeight: height, boxesWidth: width, board, draw, picking, redrawKey, fabric } = state;
+    const { applyBoard, undo, setColor, setDraw } = actions;
 
     // Event handlers read the latest board without being re-bound on every change
     const boardRef = useRef<X[]>(board);
     boardRef.current = board;
     // Last painted cell of the current stroke: mousemove fires many times per cell
     const lastCell = useRef('');
+    // false while a pipette click is held: dragging after it must not paint
+    const painting = useRef(true);
 
     // Full repaint: grid changed, or board replaced wholesale (undo, image import, clear).
     // DrawGrid resizes both canvases, which also wipes the front one.
@@ -75,17 +78,28 @@ export default function MyCanvas({ zoom = 1 }: { zoom?: number }) {
             }
         };
 
+        // Pipette: takes the colour from the board (exact), not from screen pixels (a cross is anti-aliased and shaded)
+        const pickCell = (countx: number, county: number) => {
+            const cross = boardRef.current.find(obj => obj.state.x === countx * unit && obj.state.y === county * unit);
+            if (!cross) return;
+            setColor(toHex(cross.state.color));
+            setDraw(true); // also leaves the pipette tool
+        };
+
         const handleMouseDown = (event: MouseEvent) => {
             if (event.button !== 0) return;
             lastCell.current = '';
-            paintCell(Math.floor(event.offsetX / unit), Math.floor(event.offsetY / unit));
+            const cx = Math.floor(event.offsetX / unit), cy = Math.floor(event.offsetY / unit);
+            painting.current = !(picking || event.altKey);
+            if (painting.current) paintCell(cx, cy);
+            else pickCell(cx, cy);
         };
         const handleMouseMove = (event: MouseEvent) => {
-            if (event.buttons & 1) paintCell(Math.floor(event.offsetX / unit), Math.floor(event.offsetY / unit));
+            if (painting.current && event.buttons & 1) paintCell(Math.floor(event.offsetX / unit), Math.floor(event.offsetY / unit));
         };
         const handleTouchStart = () => { lastCell.current = ''; };
         const handleTouchMove = (event: TouchEvent) => {
-            if (!mobileAction) return;
+            if (!mobileAction || picking) return;
             event.preventDefault();
             const rect = canvas.getBoundingClientRect();
             // rect is in screen px; canvas.width is in canvas px. They differ when the canvas is zoomed (tablet).
@@ -103,7 +117,7 @@ export default function MyCanvas({ zoom = 1 }: { zoom?: number }) {
             canvas.removeEventListener('touchstart', handleTouchStart);
             canvas.removeEventListener('touchmove', handleTouchMove);
         };
-    }, [draw, color, lineWidth, mobileAction, applyBoard]);
+    }, [draw, picking, color, lineWidth, mobileAction, applyBoard, setColor, setDraw]);
 
     // Cursor marker with the hovered cell's coordinates. Moved straight on the DOM: no re-render per mouse move.
     useEffect(() => {
@@ -144,7 +158,7 @@ export default function MyCanvas({ zoom = 1 }: { zoom?: number }) {
                 ))}
                 <div className="fabric">
                     <canvas id={canvasBackID}></canvas>
-                    <canvas id={canvasFrontID} ref={canvasFront}></canvas>
+                    <canvas id={canvasFrontID} ref={canvasFront} style={picking ? { cursor: 'crosshair' } : undefined}></canvas>
                     <div className="marker" ref={markerRef} hidden style={{ width: unit, height: unit }}>
                         <span className="marker__tag" ref={tagRef}></span>
                     </div>

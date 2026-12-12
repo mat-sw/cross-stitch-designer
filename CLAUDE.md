@@ -44,9 +44,11 @@ Deployed to GitHub Pages (static `dist/`) by `.github/workflows/deploy.yml` on e
 - `src/canvas-func/` — drawing helpers: `DrawCheckedGrid` (also resizes both canvases), `DrawX` (`drawCross`),
   `Erase`, `ImageScaling`.
 - `src/hooks/` — `useLegend` (colour counts derived from `board`, memoised), `useNumberFormat`, `useSponsorReminder`.
+- Pipette: `picking` in `CanvasContext` (tool `pick` in `ToolSwitch`, Alt+click with any tool) takes a cross's colour from `board` in `MyCanvas`; the screen pipette (`EyeDropper`, Chromium only) lives in `controls/ColorPanel`.
 - `src/sponsor/` — post-download sponsor reminder: pure logic in `reminder.ts` (localStorage key
-  `wyszywanko.sponsor`), `SponsorToast.tsx`. `src/colors/` — CIE Lab / CIEDE2000 and the (currently empty) floss
-  catalogue lookup; `threadLabel` returns undefined until a catalogue is registered.
+  `wyszywanko.sponsor`), `SponsorToast.tsx`. `src/colors/` — CIE Lab / CIEDE2000 and the thread catalogues: one JSON per brand in
+  `colors/data/` (`{id, brand, threads: [{code, name: {en, pl}, hex}]}`, only DMC so far), lazy-loaded by `loadCatalogue()` from `App`;
+  `useThreadLabel()` names the nearest thread in the UI language, `controls/ColorPanel` is the colour popover (thread grid + free picker).
 - `scripts/check-*.ts` — assert-based self-checks, run with `node scripts/check-sponsor.ts` etc.
 - `src/components/DebugPanel.tsx` — dev-only (`import.meta.env.DEV`) memory/board counter; not in the prod bundle.
 - `src/Exports.ts` — constants (`mmToPx`, `unit` = one cell = 5 mm in px, paper sizes A4–A6, `fabrics`) and the `X`

@@ -8,6 +8,17 @@ can read in its repository or in `node_modules/<package>/LICENSE`. The project's
 Fonts (served from this site as woff2 files): Instrument Sans and JetBrains Mono, licensed under the
 SIL Open Font License 1.1. Full text below, as the licence requires when the fonts are redistributed.
 
+## Colour data
+
+The DMC thread table (`src/colors/data/dmc.json`: codes, English names and the screen colour of each thread) is
+derived from [craft-color-codes](https://github.com/makebead/craft-color-codes) by MakeBead
+(<https://makebead.com>), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). That licence covers
+MakeBead's compilation and corrections; its own notes say the underlying values come from floss.maxxmint.com,
+[adrianj/CrossStitchCreator](https://github.com/adrianj/CrossStitchCreator) and xstitchify.com, which state no
+licence. The colours are approximations of how a thread looks on screen, not measurements of a skein. The Polish
+names are an unofficial translation made for this app. DMC is a trademark of its owner; this app is not affiliated
+with or endorsed by DMC.
+
 ## Runtime packages
 
 | Package | Version | Licence | Copyright |

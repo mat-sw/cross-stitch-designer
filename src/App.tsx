@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Slide, ToastContainer } from 'react-toastify';
 
 import '@fontsource/instrument-sans/latin-400.css';
@@ -21,6 +22,7 @@ import { DebugPanel } from './components/DebugPanel';
 import { CanvasProvider } from './context/CanvasContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { useLayout } from './hooks/useMedia';
+import { loadCatalogue } from './colors/catalogue';
 
 function Toasts() {
     const { layout } = useLayout();
@@ -40,6 +42,8 @@ function Toasts() {
 }
 
 function App() {
+    // thread names for the legend and the colour picker: a separate chunk, fetched after the first paint
+    useEffect(() => { loadCatalogue(); }, []);
     return (
         <ThemeProvider>
             <AntdTheme>

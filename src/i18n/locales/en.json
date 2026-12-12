@@ -15,7 +15,9 @@
     "label": "Tool",
     "draw": "Draw",
     "erase": "Erase",
-    "move": "Move"
+    "move": "Move",
+    "pick": "Pipette",
+    "pickHint": "Click a cross to take its colour. Alt + click works with any tool"
   },
   "thread": {
     "colorLabel": "Thread colour",
@@ -23,7 +25,14 @@
     "colorPick": "Pick a thread colour",
     "widthLabel": "Thread width",
     "widthShort": "Width",
-    "widthValue": "{{value}} px"
+    "widthValue": "{{value}} px",
+    "source": "Colour source",
+    "custom": "Custom",
+    "search": "Search: number, name or #hex",
+    "noResults": "No thread with that number or name",
+    "loading": "Loading catalogue…",
+    "screenPipette": "Pipette: pick a colour from the screen",
+    "snap": "Switch to the nearest thread: {{thread}}"
   },
   "canvas": {
     "label": "Canvas",

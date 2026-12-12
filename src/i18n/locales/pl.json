@@ -15,7 +15,9 @@
     "label": "Narzędzie",
     "draw": "Rysuj",
     "erase": "Gumka",
-    "move": "Przesuń"
+    "move": "Przesuń",
+    "pick": "Pipeta",
+    "pickHint": "Kliknij krzyżyk, żeby wziąć jego kolor. Alt + klik działa przy każdym narzędziu"
   },
   "thread": {
     "colorLabel": "Kolor nici",
@@ -23,7 +25,14 @@
     "colorPick": "Wybierz kolor nici",
     "widthLabel": "Grubość nici",
     "widthShort": "Grubość",
-    "widthValue": "{{value}} px"
+    "widthValue": "{{value}} px",
+    "source": "Źródło koloru",
+    "custom": "Dowolny",
+    "search": "Szukaj: numer, nazwa albo #hex",
+    "noResults": "Brak nici o takim numerze lub nazwie",
+    "loading": "Wczytuję katalog…",
+    "screenPipette": "Pipeta: pobierz kolor z ekranu",
+    "snap": "Przełącz na najbliższą nić: {{thread}}"
   },
   "canvas": {
     "label": "Kanwa",

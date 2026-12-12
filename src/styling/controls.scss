@@ -366,6 +366,24 @@
       height: 24px;
       border-radius: 6px;
     }
+    .colorfield__text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .colorfield__name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 13px;
+      line-height: 18px;
+    }
+    .colorfield__hex {
+      font-size: 11px;
+      line-height: 14px;
+      color: var(--muted);
+    }
   }
   &--tile .colorfield__swatch {
     width: 28px;
@@ -874,5 +892,98 @@
   }
   &__ghost {
     visibility: hidden;
+  }
+}
+
+// ---- colour popover: thread catalogue grid / free picker --------------------------------------
+.cpanel {
+  width: 304px;
+  max-width: calc(100vw - 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  &__current {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  &__swatch {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px rgba(var(--ink), 0.12);
+  }
+  &__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  &__name {
+    font-weight: 500;
+    line-height: 18px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; // "DMC 3846 · Niebieski turkusowy bardzo ciemny" needs two lines
+    -webkit-box-orient: vertical;
+  }
+  &__hex {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  &__search {
+    height: var(--field, 36px);
+    padding: 0 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--text);
+    font: inherit;
+    &::placeholder {
+      color: var(--muted);
+    }
+  }
+  &__gridwrap {
+    position: relative;
+  }
+  &__tip {
+    position: absolute;
+    z-index: 1;
+    max-width: 260px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--text);
+    color: var(--panel);
+    font-size: 12px;
+    line-height: 16px;
+    pointer-events: none;
+    transform: translateY(-100%);
+  }
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+    gap: 4px;
+    max-height: 264px;
+    overflow-y: auto;
+    padding: 2px; // room for the selected ring
+  }
+  &__sw {
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(var(--ink), 0.14); // pale threads stay visible on a white panel
+    &[aria-pressed='true'] {
+      box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--text);
+    }
+  }
+  &__hint {
+    margin: 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
   }
 }
