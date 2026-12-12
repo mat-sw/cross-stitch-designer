@@ -5,14 +5,14 @@
 Cross-stitch pattern designer ("wyszywanko"). Single-page, 100% client-side app: the user picks a canvas size,
 draws coloured crosses (X) on a grid, or imports a photo that gets downscaled into a grid of coloured crosses,
 then downloads the pattern as PNG. No backend, no network calls; images never leave the browser.
-Planned deployment: GitHub Pages (static `dist/`).
+Deployed to GitHub Pages (static `dist/`) by `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Stack & commands
 
 - React 18 + TypeScript (strict) + Vite 7, Ant Design 5, SCSS, react-toastify, i18next (en/pl), lucide-react.
 - `npm run dev` — dev server on :3000
 - `npm run build` — `tsc && vite build` (this is the only check; there are no tests or linter yet)
-- `npm run preview` — serve `dist/` on :3000
+- `npm run preview` — serve `dist/` on :3000 under `/cross-stitch-designer/` (the production base path; `vite.config.ts` sets it for build and preview only, dev stays on `/`)
 
 ## Architecture
 
@@ -56,6 +56,9 @@ Planned deployment: GitHub Pages (static `dist/`).
 
 ## Conventions / gotchas
 
+- File names are case-sensitive on the CI runner (Linux): import paths must match the tracked file name exactly (macOS hides mismatches).
+- Heavy antd parts are lazy: `ImportDialog` (`React.lazy` in `PhotoImport`) and the colour picker (`ColorField`, imported from `antd/es/color-picker`). Keep other antd imports as named imports from `'antd'`.
+- `public/THIRD_PARTY_NOTICES.md` lists the shipped packages and the OFL font licences; refresh it when runtime dependencies change.
 - Pixel arrays are always `pixels[y][x]` (row, column).
 - A cell is identified by its pixel coordinates `x * unit, y * unit`; the board lookup key is `` `${x},${y}` ``.
 - One "box" in the UI = 5×5 cells (thicker grid line every 5th line); a sizing value of N boxes = 25·N mm.

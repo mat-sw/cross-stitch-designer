@@ -1,42 +1,51 @@
 # Cross-stitch designer
 
-An application to design [cross-stitch](https://en.wikipedia.org/wiki/Cross-stitch) patterns.
+Design [cross-stitch](https://en.wikipedia.org/wiki/Cross-stitch) patterns in the browser: draw coloured
+crosses on a grid, or turn a photo into a pattern, then download it as a PNG.
 
-## System dependencies
-To run below commands you need to install [nodejs](https://nodejs.org/en/download/) (>= v18.*).\
-Next install vite via terminal `npm install -g vite`.
-FInally download all the dependency packages using `npm install` in root folder.
+**Live app: <https://mat-sw.github.io/cross-stitch-designer/>**
 
-## Available Scripts
+![Screenshot of the app with a pattern made from a photo](docs/screenshot.jpg)
 
-In the project directory, you can run:
+## What it does
 
-### `npm run dev`
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000/) or other provided port to view it in your browser.
+- Draw and erase crosses on an aida grid; pick thread colour and width; undo with Ctrl/⌘+Z.
+- Choose a paper size (A4–A6) or a custom canvas of up to 50 × 50 boxes (one box = 5 × 5 crosses).
+- Import a photo and get a pattern: choose the grid size, see a live preview and the number of colours.
+- Colour legend with cross counts; white, ecru or black fabric; Polish and English; light and dark theme.
+- Works on desktop, tablet and phone.
 
-### `npm run build`
-Builds the app for production to the `dist` folder.\
-It correctly bundles Vite + React in production mode and optimizes the build for the best performance.
+## Privacy
 
-The build is minified and the filenames include the hashes.\
-App is ready to be deployed!
+Everything runs in your browser. Photos never leave your device, there is no backend, no tracking and no
+network calls. `localStorage` keeps only your language, your theme and a download counter for the sponsor
+reminder.
 
-### `npm run preview`
-Serve production version & open browser tab with [http://localhost:3000](http://localhost:3000/) with command `start http://localhost:3000`
+## Run it locally
 
-## Usage
-After you download project, [install all dependencies](#system-dependencies), [build](#npm-run-build) the project, and [launch](#npm-run-preview) a production version, it is time to design some patterns. 
+Needs [Node.js](https://nodejs.org/) 18 or newer.
 
-Just select the size and orientation, every time you switch any of them, website will ask you if you are sure because all the previous work will be cleared.
+```sh
+npm install
+npm run dev       # dev server on http://localhost:3000
+npm run build     # type-check and build to dist/
+npm run preview   # serve dist/ on http://localhost:3000/cross-stitch-designer/
+```
 
-Then pick your favourite colour and enter drawing mode. The cross will appear when you click & drag on square.\
-You can adjust width of the cross in the navbar section too.
+The production build uses the base path `/cross-stitch-designer/` (GitHub Pages); `npm run dev` serves from `/`.
+Every push to `main` is deployed by [the workflow](.github/workflows/deploy.yml).
 
-Don't be scared of mistakes! If any occures, just switch from fill-mode to erase-mode and do exactly as earlier. Click and move mouse over the squares you want to clear.
+Built with React 18, TypeScript, Vite, Ant Design and i18next. Third-party licences:
+[THIRD_PARTY_NOTICES.md](public/THIRD_PARTY_NOTICES.md).
 
-## Cross stitch
-See many example patterns on [Pinterest](https://pl.pinterest.com/handmadebydoris/cross-stitch-patterns/).
+## Po polsku
+
+Projektant wzorów do haftu krzyżykowego, działający w całości w przeglądarce: rysujesz krzyżyki na siatce
+albo zamieniasz zdjęcie we wzór, a potem pobierasz go jako PNG. Zdjęcia nie opuszczają Twojego urządzenia,
+nie ma serwera ani śledzenia. Aplikacja online: <https://mat-sw.github.io/cross-stitch-designer/>.
+Kod jest dostępny na licencji PolyForm Noncommercial (użycie niekomercyjne); wzory, które stworzysz, są Twoje,
+także do użytku komercyjnego.
+
 ## License
 
 This project is **source-available** under the [PolyForm Noncommercial License 1.0.0](LICENSE).
