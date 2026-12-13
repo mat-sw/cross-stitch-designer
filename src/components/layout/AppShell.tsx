@@ -23,7 +23,7 @@ function Collapse({ side, hidden, width, children }: { side: 'left' | 'right'; h
             className={`collapse collapse--${side} ${hidden ? 'is-hidden' : ''}`}
             style={{ '--w': `${width}px` } as CSSProperties}
             aria-hidden={hidden || undefined}
-            {...({ inert: hidden ? '' : undefined } as object)}
+            inert={hidden}
         >
             {children}
         </div>
@@ -107,7 +107,7 @@ export default function AppShell() {
                                 id="legend-panel"
                                 className={`legendpanel ${legendOpen ? 'is-open' : ''}`}
                                 aria-hidden={!legendOpen}
-                                {...({ inert: legendOpen ? undefined : '' } as object)}
+                                inert={!legendOpen}
                             >
                                 <LegendColumn onHide={() => hide('right')} />
                             </aside>

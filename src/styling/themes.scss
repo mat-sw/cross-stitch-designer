@@ -113,7 +113,7 @@ a {
   white-space: nowrap;
 }
 
-// Popovers: 180 ms fade + 6 px slide. Wired in through transitionName="pop" on Popover.
+// Popovers: 180 ms fade + 6 px slide. Wired in through motion={{ motionName: "pop" }} on Popover.
 .pop-enter,
 .pop-appear {
   opacity: 0;

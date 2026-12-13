@@ -40,9 +40,9 @@ export default function HelpButton() {
             trigger="click"
             placement="bottomRight"
             arrow={false}
-            transitionName="pop"
+            motion={{ motionName: "pop" }}
             rootClassName="help-root"
-            styles={{ body: { padding: 0 } }}
+            styles={{ container: { padding: 0 } }}
             content={<HelpContent onClose={() => setOpen(false)} />}
         >
             <IconButton label={t('header.help')} aria-expanded={open} aria-controls="help-popover" icon={<CircleHelp size={16} strokeWidth={1.5} />} className={open ? 'is-on' : ''} tooltip={false} />

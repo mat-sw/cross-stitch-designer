@@ -34,7 +34,7 @@ export default function ToolRail({ onHide }: { onHide: () => void }) {
                 trigger="click"
                 placement="rightTop"
                 arrow={false}
-                transitionName="pop"
+                motion={{ motionName: "pop" }}
                 rootClassName="pop-side"
                 content={
                     <div id="canvas-popover" className="railpop" role="dialog" aria-labelledby="canvas-popover-title">

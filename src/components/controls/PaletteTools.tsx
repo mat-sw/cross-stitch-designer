@@ -78,7 +78,7 @@ export default function PaletteTools({ rows }: { rows: LegendEntry[] }) {
                 trigger="click"
                 placement="left"
                 arrow={false}
-                transitionName="pop"
+                motion={{ motionName: "pop" }}
                 content={content}
             >
                 <Button className="palettebtn" icon={<Merge size={16} strokeWidth={1.5} aria-hidden="true" />} disabled={rows.length < 3} aria-expanded={open}>

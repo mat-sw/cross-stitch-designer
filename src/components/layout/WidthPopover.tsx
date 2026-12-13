@@ -17,7 +17,7 @@ export default function WidthPopover({ variant }: { variant: 'tile' | 'chip' }) 
             trigger="click"
             placement={tile ? 'rightTop' : 'top'}
             arrow={false}
-            transitionName="pop"
+            motion={{ motionName: "pop" }}
             rootClassName={tile ? 'pop-side' : 'pop-up'}
             content={<WidthField inSection={false} />}
         >
