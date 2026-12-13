@@ -848,6 +848,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    white-space: nowrap;
   }
   &__ver {
     padding: 0 6px;
@@ -868,7 +869,8 @@
 }
 .legendpanel .footlinks {
   flex-direction: row;
-  gap: 12px;
+  flex-wrap: wrap; // the author + version badge and the links do not fit one row in 248 px
+  gap: 4px 12px;
 }
 
 // ---- popovers -----------------------------------------------------------------------------------

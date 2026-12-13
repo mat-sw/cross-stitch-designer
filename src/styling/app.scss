@@ -107,6 +107,9 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
+  // The closed legend panel waits off-screen to the right; without this it widens the page and the stage can be panned sideways
+  overflow: hidden;
+  overflow: clip;
 
   &__bar {
     flex: none;
