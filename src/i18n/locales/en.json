@@ -106,14 +106,14 @@
   "footer": {
     "author": "Mateusz Świercz",
     "version": "App version",
-    "code": "Code on GitHub",
+    "code": "GitHub",
     "codeShort": "GitHub",
     "sponsor": "Sponsor"
   },
   "numbers": {
-    "label": "Numbering",
-    "add": "Add numbering",
-    "remove": "Remove numbering",
+    "label": "Numeration",
+    "add": "Add numeration",
+    "remove": "Remove numeration",
     "hint": "Numbers every 10 crosses, also in the PDF and SVG"
   },
   "info": {
