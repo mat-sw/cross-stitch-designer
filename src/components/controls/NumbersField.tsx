@@ -12,7 +12,6 @@ export default function NumbersField() {
             <Button block aria-pressed={state.numbers} icon={<Hash size={16} strokeWidth={1.5} aria-hidden="true" />} onClick={() => actions.setNumbers(!state.numbers)}>
                 {t(state.numbers ? 'numbers.remove' : 'numbers.add')}
             </Button>
-            <p className="sec__hint">{t('numbers.hint')}</p>
         </div>
     );
 }

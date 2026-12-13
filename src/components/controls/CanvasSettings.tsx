@@ -7,13 +7,24 @@ import SegmentedControl from '../ui/SegmentedControl';
 import ChoiceButtons from '../ui/ChoiceButtons';
 import Stepper from '../ui/Stepper';
 
+/** What the canvas section does, for its "i": the size rules of the current mode and that a resize clears the canvas. */
+export function CanvasInfo() {
+    const { t } = useTranslation();
+    const { touch } = useLayout();
+    const { state } = useCanvas();
+    return (
+        <>
+            {!state.preSizes && <p>{t('canvas.boxesHint')}</p>}
+            <p>{touch ? t('canvas.clearsHintTouch') : t('canvas.clearsHint', { shortcut: isMac ? '⌘Z' : 'Ctrl+Z' })}</p>
+        </>
+    );
+}
+
 /** Paper format / custom size. Every change goes through setSizing, so it clears the canvas and is undoable. */
 export default function CanvasSettings() {
     const { t } = useTranslation();
-    const { touch } = useLayout();
     const { state, actions } = useCanvas();
     const { preSizes, size, orientation, boxesWidth, boxesHeight } = state;
-    const shortcut = isMac ? '⌘Z' : 'Ctrl+Z';
 
     return (
         <div className="canvasset">
@@ -47,23 +58,19 @@ export default function CanvasSettings() {
                     />
                 </div>
             ) : (
-                <>
-                    <div className="canvasset__steppers">
-                        <Stepper
-                            label={t('canvas.width')} inputLabel={t('canvas.widthBoxes')}
-                            decreaseLabel={t('canvas.decreaseWidth')} increaseLabel={t('canvas.increaseWidth')}
-                            value={boxesWidth} onChange={(boxesWidth) => actions.setSizing({ boxesWidth })}
-                        />
-                        <Stepper
-                            label={t('canvas.height')} inputLabel={t('canvas.heightBoxes')}
-                            decreaseLabel={t('canvas.decreaseHeight')} increaseLabel={t('canvas.increaseHeight')}
-                            value={boxesHeight} onChange={(boxesHeight) => actions.setSizing({ boxesHeight })}
-                        />
-                    </div>
-                    <p className="sec__hint">{t('canvas.boxesHint')}</p>
-                </>
+                <div className="canvasset__steppers">
+                    <Stepper
+                        label={t('canvas.width')} inputLabel={t('canvas.widthBoxes')}
+                        decreaseLabel={t('canvas.decreaseWidth')} increaseLabel={t('canvas.increaseWidth')}
+                        value={boxesWidth} onChange={(boxesWidth) => actions.setSizing({ boxesWidth })}
+                    />
+                    <Stepper
+                        label={t('canvas.height')} inputLabel={t('canvas.heightBoxes')}
+                        decreaseLabel={t('canvas.decreaseHeight')} increaseLabel={t('canvas.increaseHeight')}
+                        value={boxesHeight} onChange={(boxesHeight) => actions.setSizing({ boxesHeight })}
+                    />
+                </div>
             )}
-            <p className="sec__hint">{touch ? t('canvas.clearsHintTouch') : t('canvas.clearsHint', { shortcut })}</p>
         </div>
     );
 }

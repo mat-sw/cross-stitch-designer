@@ -1,8 +1,10 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { Button, Modal } from 'antd';
+import { Button, Modal, Slider, Switch } from 'antd';
 import { Link2, Link2Off, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { compressImage, scaleImage } from '../../canvas-func/ImageScaling';
+import { useCatalogue } from '../../colors/catalogue';
+import { applyPalette, PaletteOptions } from '../../colors/palette';
 import { drawCross } from '../../canvas-func/DrawX';
 import { fabrics } from '../../Exports';
 import { PixelType } from '../../func/types';
@@ -23,6 +25,8 @@ type Props = {
     file: { name: string; width: number; height: number } | null;
     selected: Size;
     recommended: Size;
+    palette: PaletteOptions;
+    onPalette: (palette: PaletteOptions) => void;
     onChange: (size: Size) => void;
     onCancel: () => void;
     onConfirm: () => void;
@@ -79,11 +83,12 @@ function PatternPreview({ pixels, label }: { pixels: PixelType[][]; label: strin
     return <canvas ref={ref} className="import__preview" role="img" aria-label={label} />;
 }
 
-export default function ImportDialog({ open, image, file, selected, recommended, onChange, onCancel, onConfirm }: Props) {
+export default function ImportDialog({ open, image, file, selected, recommended, palette, onPalette, onChange, onCancel, onConfirm }: Props) {
     const { t } = useTranslation();
     const fmt = useNumberFormat();
     const { touch } = useLayout();
     const [keepRatio, setKeepRatio] = useState(true);
+    const catalogue = useCatalogue();
 
     // One small decoded copy for thumbnail + preview. The photo's own pixels are not read until "Utwórz wzór".
     const small = useMemo(() => {
@@ -98,10 +103,13 @@ export default function ImportDialog({ open, image, file, selected, recommended,
     }, [open, image]);
 
     const size = useDeferredValue(selected);
-    const pixels = useMemo<PixelType[][] | null>(
+    const scaled = useMemo<PixelType[][] | null>(
         () => (small ? compressImage(scaleImage(small.data, size.width * 5, size.height * 5), 16) : null),
         [small, size],
     );
+    // snapping / limiting colours is the costly part: it follows the options a beat behind, so the slider stays smooth
+    const options = useDeferredValue(palette);
+    const pixels = useMemo(() => (scaled ? applyPalette(scaled, options, catalogue?.threads) : null), [scaled, options, catalogue]);
     const colorCount = useMemo(() => {
         const seen = new Set<number>();
         pixels?.forEach(row => row.forEach(p => { if (p.a !== 0) seen.add((p.r << 16) | (p.g << 8) | p.b); }));
@@ -169,6 +177,30 @@ export default function ImportDialog({ open, image, file, selected, recommended,
                             />
                         </div>
                         <button type="button" className="import__recommended" disabled={isRecommended} onClick={() => onChange(recommended)}>{rec}</button>
+                    </div>
+
+                    <div className="import__palette">
+                        <span className="sec__label">{t('palette.importLabel')}</span>
+                        <label className="import__opt">
+                            <Switch size="small" checked={palette.snap} disabled={!catalogue} onChange={snap => onPalette({ ...palette, snap })} />
+                            <span>{t('palette.importSnap', { brand: catalogue?.brand ?? '' })}</span>
+                        </label>
+                        <label className="import__opt">
+                            <Switch size="small" checked={palette.limit} onChange={limit => onPalette({ ...palette, limit })} />
+                            <span>{t('palette.importLimit')}</span>
+                        </label>
+                        {palette.limit && (
+                            <div className="import__limit">
+                                <Slider
+                                    min={2} max={100}
+                                    value={palette.maxColors}
+                                    onChange={maxColors => onPalette({ ...palette, maxColors })}
+                                    tooltip={{ open: false }}
+                                    ariaLabelForHandle={t('palette.mergeLabel')}
+                                />
+                                <span className="mono">{palette.maxColors}</span>
+                            </div>
+                        )}
                     </div>
 
                     <dl className="import__facts">

@@ -120,6 +120,24 @@
     "remove": "Usuń numerację",
     "hint": "Liczby co 10 krzyżyków, także w PDF i SVG"
   },
+  "info": {
+    "label": "Więcej informacji"
+  },
+  "palette": {
+    "snapTip": "Zamień każdy kolor na najbliższą nić {{brand}}",
+    "snapped": "Kolory dopasowane do nici {{brand}}",
+    "snappedFewer": "Dopasowano do {{brand}}: kolory {{from}} → {{to}}",
+    "snapNone": "Każdy kolor jest już nicią {{brand}}",
+    "merge": "Mniej kolorów",
+    "mergeTitle": "Scal podobne kolory",
+    "mergeLabel": "Liczba kolorów",
+    "mergeText": "Rzadkie kolory łączą się z najbliższym częstszym; krzyżyki zostają na swoich miejscach. Cofniesz przyciskiem Cofnij",
+    "mergeApply": "Zastosuj",
+    "done": "Kolory: {{from}} → {{to}}",
+    "importLabel": "Kolory",
+    "importSnap": "Dopasuj do nici {{brand}}",
+    "importLimit": "Ogranicz liczbę kolorów"
+  },
   "stage": {
     "zoom": "Powiększenie",
     "zoomOut": "Pomniejsz",

@@ -116,6 +116,24 @@
     "remove": "Remove numbering",
     "hint": "Numbers every 10 crosses, also in the PDF and SVG"
   },
+  "info": {
+    "label": "More info"
+  },
+  "palette": {
+    "snapTip": "Replace every colour with the nearest {{brand}} thread",
+    "snapped": "Colours matched to {{brand}} threads",
+    "snappedFewer": "Matched to {{brand}}: {{from}} → {{to}} colours",
+    "snapNone": "Every colour is already a {{brand}} thread",
+    "merge": "Fewer colours",
+    "mergeTitle": "Merge similar colours",
+    "mergeLabel": "Number of colours",
+    "mergeText": "Rare colours are merged into the nearest more common one; stitches stay where they are. Undo with the Undo button",
+    "mergeApply": "Apply",
+    "done": "Colours: {{from}} → {{to}}",
+    "importLabel": "Colours",
+    "importSnap": "Match {{brand}} threads",
+    "importLimit": "Limit the number of colours"
+  },
   "stage": {
     "zoom": "Zoom",
     "zoomOut": "Zoom out",

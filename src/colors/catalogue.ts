@@ -14,14 +14,20 @@ export type Catalogue = { id: CatalogueId; brand: string; threads: Thread[] };
 export function nearestThread(hex: string, threads: Thread[]): Thread | undefined {
     const { r, g, b } = parseColor(hex);
     const lab = rgbToLab(r, g, b);
+    // ΔE2000 is costly and a photo import asks for thousands of colours: shortlist by plain Lab distance, then rank those
+    const near = threads
+        .map(t => { const l = labOf(t); return { t, d: (l[0] - lab[0]) ** 2 + (l[1] - lab[1]) ** 2 + (l[2] - lab[2]) ** 2 }; })
+        .sort((p, q) => p.d - q.d)
+        .slice(0, SHORTLIST);
     let best: Thread | undefined;
     let bestD = Infinity;
-    for (const t of threads) {
+    for (const { t } of near) {
         const d = deltaE2000(lab, labOf(t));
         if (d < bestD) { bestD = d; best = t; }
     }
     return best;
 }
+const SHORTLIST = 8;
 
 const labCache = new WeakMap<Thread, Lab>();
 function labOf(t: Thread): Lab {

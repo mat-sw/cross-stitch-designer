@@ -125,6 +125,32 @@
       cursor: default;
     }
   }
+  &__palette {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  &__opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  &__limit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    .ant-slider {
+      flex: 1;
+      margin: 4px 6px;
+    }
+    .mono {
+      min-width: 24px;
+      text-align: right;
+      font-size: 12px;
+    }
+  }
   &__facts {
     margin: 0;
     display: grid;

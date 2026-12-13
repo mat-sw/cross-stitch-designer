@@ -4,6 +4,8 @@ import showNotification, { NotificationTypes } from '../../func/showNotification
 import { getRecommendedCanvasSize } from '../../func/recommendCanvasSize';
 import { scaleImage, compressImage, pixelsToBoard } from '../../canvas-func/ImageScaling';
 import { useCanvas } from '../../context/CanvasContext';
+import { useCatalogue } from '../../colors/catalogue';
+import { applyPalette, PaletteOptions } from '../../colors/palette';
 // only needed once a photo is picked
 const ImportDialog = lazy(() => import('./ImportDialog'));
 
@@ -37,6 +39,9 @@ export function PhotoImportProvider({ children }: { children: ReactNode }) {
     const { state, actions } = useCanvas();
     const { boxesHeight, boxesWidth, lineWidth } = state;
 
+    const catalogue = useCatalogue();
+    // kept between imports: whoever limits colours once usually wants it for the next photo too
+    const [palette, setPalette] = useState<PaletteOptions>({ snap: false, limit: false, maxColors: 30 });
     const inputRef = useRef<HTMLInputElement>(null);
     const [dragging, setDragging] = useState(false);
     const [open, setOpen] = useState(false);
@@ -126,7 +131,7 @@ export function PhotoImportProvider({ children }: { children: ReactNode }) {
         const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
         ctx.drawImage(img, 0, 0);
         const { width, height } = selected;
-        const pixels = compressImage(scaleImage(ctx.getImageData(0, 0, img.width, img.height), width * 5, height * 5), 16);
+        const pixels = applyPalette(compressImage(scaleImage(ctx.getImageData(0, 0, img.width, img.height), width * 5, height * 5), 16), palette, catalogue?.threads);
 
         actions.loadImage(pixelsToBoard(pixels, lineWidth), width, height);
         close();
@@ -157,6 +162,8 @@ export function PhotoImportProvider({ children }: { children: ReactNode }) {
                         file={file}
                         selected={selected}
                         recommended={recommended}
+                        palette={palette}
+                        onPalette={setPalette}
                         onChange={setSelected}
                         onCancel={close}
                         onConfirm={process}

@@ -7,6 +7,7 @@ import { Color } from '../../func/types';
 import { useLegend } from '../../hooks/useLegend';
 import { useThreadLabel } from '../../colors/catalogue';
 import LegendRow from '../ui/LegendRow';
+import PaletteTools from './PaletteTools';
 
 /** One row per colour on the board, most used first. Clicking a row picks that colour and the Draw tool. */
 export default function Legend() {
@@ -50,6 +51,7 @@ export default function Legend() {
                         <span>{t('legend.total')}</span>
                         <span className="mono">{t('legend.stitches', { count: total })}</span>
                     </div>
+                    <PaletteTools rows={rows} />
                 </>
             )}
             <p className="sec__hint">{t(touch ? 'legend.hintTouch' : 'legend.hint')}</p>

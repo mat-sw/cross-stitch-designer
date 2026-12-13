@@ -4,13 +4,14 @@ import { Grid3x3, ImagePlus, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import ToolSwitch from '../controls/ToolSwitch';
 import ColorField from '../controls/ColorField';
-import CanvasSettings from '../controls/CanvasSettings';
+import CanvasSettings, { CanvasInfo } from '../controls/CanvasSettings';
 import FabricField from '../controls/FabricField';
 import NumbersField from '../controls/NumbersField';
 import ClearCanvas from '../controls/ClearCanvas';
 import { usePhotoImport } from '../import/PhotoImport';
 import IconButton from '../ui/IconButton';
 import Section from '../ui/Section';
+import InfoTip from '../ui/InfoTip';
 import PanelHide from './PanelHide';
 import WidthPopover from './WidthPopover';
 
@@ -38,12 +39,15 @@ export default function ToolRail({ onHide }: { onHide: () => void }) {
                 content={
                     <div id="canvas-popover" className="railpop" role="dialog" aria-labelledby="canvas-popover-title">
                         <div className="help__head">
-                            <h2 id="canvas-popover-title" className="help__title">{t('canvas.label')}</h2>
+                            <div className="sec__title">
+                                <h2 id="canvas-popover-title" className="help__title">{t('canvas.label')}</h2>
+                                <InfoTip><CanvasInfo /></InfoTip>
+                            </div>
                             <IconButton label={t('more.close')} icon={<X size={18} strokeWidth={1.5} />} onClick={() => setCanvasOpen(false)} tooltip={false} />
                         </div>
                         <CanvasSettings />
-                        <Section label={t('fabric.label')}><FabricField /></Section>
-                        <Section label={t('numbers.label')}><NumbersField /></Section>
+                        <Section label={t('fabric.label')} info={t('fabric.hint')}><FabricField /></Section>
+                        <Section label={t('numbers.label')} info={t('numbers.hint')}><NumbersField /></Section>
                     </div>
                 }
             >

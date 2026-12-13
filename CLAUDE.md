@@ -55,6 +55,11 @@ Deployed to GitHub Pages (static `dist/`) by `.github/workflows/deploy.yml` on e
   `colors/data/` (`{id, brand, threads: [{code, name: {en, pl}, hex}]}`, only DMC so far), lazy-loaded by `loadCatalogue()` from `App`;
   `useThreadLabel()` names the nearest thread in the UI language, `controls/ColorPanel` is the colour popover (thread grid + free picker).
 - Footer shows the app version: `__APP_VERSION__` (vite `define`, from `git describe --tags`; CI checks out with `fetch-depth: 0` for it).
+- Palette tools (two independent actions, each one undo step via `actions.recolor(map)`): the magnet snaps every colour to the nearest
+  catalogue thread, "fewer colours" merges rare colours into similar common ones (`colors/reduce.ts`, pure greedy merge in Lab:
+  a colour only merges into a more common one, so survivors are existing colours). `colors/palette.ts` adapts them to legend rows
+  and to import pixels (`applyPalette`); `controls/PaletteTools` is the legend UI, `ImportDialog` has the same two options
+  (snap, then limit) with a live preview. `nearestThread` shortlists by Lab distance before ΔE2000, because imports ask for thousands.
 - `scripts/check-*.ts` — assert-based self-checks, run with `node scripts/check-sponsor.ts` etc.
 - `src/components/DebugPanel.tsx` — dev-only (`import.meta.env.DEV`) memory/board counter, off by default: set `VITE_DEBUG_PANEL=1` in `.env.local` to show it; not in the prod bundle.
 - `src/Exports.ts` — constants (`mmToPx`, `unit` = one cell = 5 mm in px, paper sizes A4–A6, `fabrics`) and the `X`

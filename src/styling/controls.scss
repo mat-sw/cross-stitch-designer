@@ -13,6 +13,11 @@
     gap: 8px;
     margin: 0;
   }
+  &__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
   &__label {
     margin: 0;
     font-size: 13px;
@@ -29,6 +34,48 @@
     font-size: 12px;
     line-height: 16px;
     color: var(--muted);
+  }
+}
+
+// the "i" next to a section label; the explanation opens on click
+.infobtn {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  &:hover {
+    color: var(--text);
+  }
+}
+:root[data-layout='tablet'] .infobtn,
+:root[data-layout='phone'] .infobtn {
+  width: 32px;
+  height: 32px;
+  margin: -6px 0;
+}
+// antd's tooltip is dark in both themes; this one follows the theme like the popovers do
+.ant-tooltip.infotip {
+  max-width: 260px;
+  .ant-tooltip-inner {
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 16px;
+    background: var(--raised);
+    color: var(--text);
+    box-shadow: var(--shadow-pop);
+  }
+  p {
+    margin: 0;
+    & + p {
+      margin-top: 6px;
+    }
   }
 }
 
@@ -223,8 +270,13 @@
   align-items: center;
   font-weight: 400;
   color: var(--danger);
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
   &:not(:disabled):hover {
     color: var(--danger);
+    border-color: var(--danger);
+  }
+  &:disabled {
+    border-color: var(--line);
   }
 }
 
@@ -684,6 +736,28 @@
       font-size: 12px;
     }
   }
+}
+
+.palettetools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.palettebtn.ant-btn {
+  height: var(--hit);
+  padding: 0 10px;
+  gap: 6px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 400;
+}
+.palettepop {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px;
 }
 
 .legend-row {

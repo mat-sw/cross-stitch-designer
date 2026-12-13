@@ -17,7 +17,6 @@ export default function FabricField() {
                 onChange={actions.setFabric}
                 options={(['white', 'ecru', 'black'] as const).map(f => ({ value: f, label: t(`fabric.${f}`), swatch: fabrics[f].bg }))}
             />
-            <p className="sec__hint">{t('fabric.hint')}</p>
         </div>
     );
 }

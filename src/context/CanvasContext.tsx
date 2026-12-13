@@ -2,6 +2,7 @@
 import React, { createContext, useState, ReactNode } from 'react';
 import { Color, Fabric, OrientationValues, SizeValues } from '../func/types';
 import { X } from '../Exports';
+import { toHex } from '../func/colors';
 
 type Sizing = {
     preSizes: boolean;
@@ -45,6 +46,8 @@ export interface CanvasActions {
     applyBoard: (update: (board: X[]) => X[]) => void;
     /** Replaces the board with an imported image on a boxes grid (undoable). */
     loadImage: (board: X[], boxesWidth: number, boxesHeight: number) => void;
+    /** Recolours every cross whose colour is a key of `map` (hex → hex) in one undo step. */
+    recolor: (map: Map<string, string>) => void;
     clearBoard: () => void;
     undo: () => void;
 }
@@ -119,6 +122,17 @@ export function CanvasProvider({ children }: { children: ReactNode }) {
             history: pushHistory(prev),
             redrawKey: prev.redrawKey + 1,
         })),
+        recolor: (map) => setState(prev => {
+            let changed = false;
+            const board = prev.board.map(c => {
+                const from = toHex(c.state.color);
+                const to = map.get(from);
+                if (!to || to === from) return c; // untouched crosses stay shared with the history snapshots
+                changed = true;
+                return new X({ ...c.state, color: to as Color });
+            });
+            return changed ? { ...prev, board, history: pushHistory(prev), redrawKey: prev.redrawKey + 1 } : prev;
+        }),
         clearBoard: () => setState(prev => prev.board.length === 0 ? prev : ({
             ...prev,
             board: [],

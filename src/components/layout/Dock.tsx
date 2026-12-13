@@ -4,10 +4,10 @@ import { SlidersHorizontal, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import ToolSwitch from '../controls/ToolSwitch';
 import ColorField from '../controls/ColorField';
-import CanvasSettings from '../controls/CanvasSettings';
+import CanvasSettings, { CanvasInfo } from '../controls/CanvasSettings';
 import FabricField from '../controls/FabricField';
 import NumbersField from '../controls/NumbersField';
-import PhotoDrop from '../controls/PhotoDrop';
+import PhotoDrop, { PhotoInfo } from '../controls/PhotoDrop';
 import ClearCanvas from '../controls/ClearCanvas';
 import LanguageSwitch from '../controls/LanguageSwitch';
 import ThemeSwitch from '../controls/ThemeSwitch';
@@ -54,10 +54,10 @@ export default function Dock() {
                         <h2 id="more-title" className="help__title">{t('more.title')}</h2>
                         <IconButton label={t('more.close')} icon={<X size={18} strokeWidth={1.5} />} onClick={() => setOpen(false)} tooltip={false} />
                     </div>
-                    <Section label={t('canvas.label')}><CanvasSettings /></Section>
-                    <Section label={t('fabric.label')}><FabricField /></Section>
-                    <Section label={t('numbers.label')}><NumbersField /></Section>
-                    <Section label={t('photo.label')}><PhotoDrop /></Section>
+                    <Section label={t('canvas.label')} info={<CanvasInfo />}><CanvasSettings /></Section>
+                    <Section label={t('fabric.label')} info={t('fabric.hint')}><FabricField /></Section>
+                    <Section label={t('numbers.label')} info={t('numbers.hint')}><NumbersField /></Section>
+                    <Section label={t('photo.label')} info={<PhotoInfo />}><PhotoDrop /></Section>
                     <LegendColumn short />
                     <div className="sheet__prefs">
                         <LanguageSwitch />
