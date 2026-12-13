@@ -109,7 +109,7 @@ export default function AppShell() {
                                 aria-hidden={!legendOpen}
                                 {...({ inert: legendOpen ? undefined : '' } as object)}
                             >
-                                <LegendColumn short onHide={() => hide('right')} />
+                                <LegendColumn onHide={() => hide('right')} />
                             </aside>
                         </>
                     )}

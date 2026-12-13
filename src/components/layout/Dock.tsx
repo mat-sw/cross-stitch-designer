@@ -58,7 +58,7 @@ export default function Dock() {
                     <Section label={t('fabric.label')} info={t('fabric.hint')}><FabricField /></Section>
                     <Section label={t('numbers.label')} info={t('numbers.hint')}><NumbersField /></Section>
                     <Section label={t('photo.label')} info={<PhotoInfo />}><PhotoDrop /></Section>
-                    <LegendColumn short />
+                    <LegendColumn />
                     <div className="sheet__prefs">
                         <LanguageSwitch />
                         <ThemeSwitch />
